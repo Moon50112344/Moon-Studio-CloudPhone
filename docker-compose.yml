@@ -1,0 +1,24 @@
+services:
+  moon-cloudphone:
+    build: .
+    container_name: moon-studio-cloudphone
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+      - DATA_DIR=/app/data
+      - ANDROID_IMAGES_DIR=/app/data/images
+    volumes:
+      - ./data:/app/data
+    # Pass /dev/kvm when running on a physical Linux host with virtualization enabled.
+    # Comment this block out if your server does not support KVM (TCG fallback will be used).
+    devices:
+      - /dev/kvm:/dev/kvm
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
