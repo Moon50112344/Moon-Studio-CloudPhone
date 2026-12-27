@@ -123,7 +123,7 @@ export function VmWorkspace({
               className="inline-flex items-center gap-1.5 rounded-full bg-[#0A66FF] px-4 py-2 text-xs font-medium text-white hover:bg-[#0052D6]"
             >
               <Play className="h-3.5 w-3.5" />
-              <span>Khởi động</span>
+              <span>Start CloudPhone</span>
             </button>
           ) : (
             <button

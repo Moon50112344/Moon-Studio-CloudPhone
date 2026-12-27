@@ -446,12 +446,20 @@ export interface SystemErrorRecord {
 export type QemuSetupPhase =
   | 'Idle'
   | 'Checking Environment'
-  | 'Installing Dependencies'
-  | 'Downloading Android Image'
-  | 'Configuring QEMU'
-  | 'Verifying Installation'
+  | 'Downloading QEMU'
+  | 'Installing QEMU'
+  | 'Downloading Android 15 Image'
+  | 'Configuring Runtime'
+  | 'Verifying QEMU'
   | 'Ready'
   | 'Installation Failed';
+
+export type QemuInstallStrategy =
+  | 'already-installed'
+  | 'external-worker'
+  | 'system-package-manager'
+  | 'user-space-binary'
+  | 'unsupported';
 
 export interface QemuSetupLogLine {
   timestamp: string;
@@ -468,10 +476,20 @@ export interface QemuSetupState {
   qemuInstalled: boolean;
   adbInstalled: boolean;
   imageFound: boolean;
+  imageIntegrityOk: boolean;
   kvmAvailable: boolean;
   tcgAvailable: boolean;
+  externalWorkerConfigured: boolean;
   diskFreeMb: number | null;
   hasPrivileges: boolean;
+  installStrategy: QemuInstallStrategy;
+  hostingLimitDetected: boolean;
+  autoAttempted: boolean;
+  runtimeDir: string;
+  currentComponent: string | null;
+  bytesDownloaded: number | null;
+  totalBytes: number | null;
+  tcgNotice: string | null;
   recommendedCommand: string | null;
   lastError: string | null;
   startedAt: string | null;

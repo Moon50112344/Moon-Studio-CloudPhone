@@ -3,7 +3,36 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import type { DiagnosticCheckItem, RuntimeMode, SystemCapabilities } from '../src/shared/types.js';
-import { DATA_DIR, IMAGES_DIR, store } from './store.js';
+import { DATA_DIR, IMAGES_DIR, RUNTIME_DIR, store } from './store.js';
+
+export function resolveRuntimeBinary(name: string): string {
+  if (path.isAbsolute(name) && fs.existsSync(name)) return name;
+  const localCandidate = path.join(RUNTIME_DIR, 'bin', name);
+  if (fs.existsSync(localCandidate)) return localCandidate;
+  return name;
+}
+
+export function isLikelyValidDiskImageFile(filePath: string): boolean {
+  try {
+    const stat = fs.statSync(filePath);
+    // Reject empty or suspiciously tiny files (< 1 MB) that are usually failed HTTP error pages
+    if (!stat.isFile() || stat.size < 1024 * 1024) return false;
+    const fd = fs.openSync(filePath, 'r');
+    try {
+      const head = Buffer.alloc(64);
+      const read = fs.readSync(fd, head, 0, 64, 0);
+      const sample = head.subarray(0, read).toString('utf8').trimStart().toLowerCase();
+      if (sample.startsWith('<!doctype') || sample.startsWith('<html') || sample.startsWith('{"error"')) {
+        return false;
+      }
+      return true;
+    } finally {
+      fs.closeSync(fd);
+    }
+  } catch {
+    return false;
+  }
+}
 
 function getCommandVersion(bin: string, args: string[] = ['--version']): string | null {
   try {
@@ -17,6 +46,10 @@ function getCommandVersion(bin: string, args: string[] = ['--version']): string 
     return out || 'installed';
   } catch {
     try {
+      if (path.isAbsolute(bin)) {
+        fs.accessSync(bin, fs.constants.X_OK);
+        return 'installed';
+      }
       execFileSync('which', [bin], { stdio: 'ignore', timeout: 1500 });
       return 'installed';
     } catch {
@@ -53,14 +86,17 @@ function checkDiskSpaceMb(targetPath: string): { freeMb: number | null; totalMb:
 function findAndroidImages(): string[] {
   const found: string[] = [];
   const configured = process.env.ANDROID_IMAGE_PATH?.trim();
-  if (configured && fs.existsSync(configured)) {
+  if (configured && fs.existsSync(configured) && isLikelyValidDiskImageFile(configured)) {
     found.push(configured);
   }
   if (fs.existsSync(IMAGES_DIR)) {
     const entries = fs.readdirSync(IMAGES_DIR, { withFileTypes: true });
     for (const entry of entries) {
       if (entry.isFile() && /\.(img|qcow2|iso|raw)$/i.test(entry.name)) {
-        found.push(path.join(IMAGES_DIR, entry.name));
+        const full = path.join(IMAGES_DIR, entry.name);
+        if (isLikelyValidDiskImageFile(full)) {
+          found.push(full);
+        }
       }
     }
   }
@@ -68,9 +104,9 @@ function findAndroidImages(): string[] {
 }
 
 export function probeHostCapabilities(): SystemCapabilities {
-  const qemuX86Bin = process.env.QEMU_BIN_X86_64 || 'qemu-system-x86_64';
-  const qemuArmBin = process.env.QEMU_BIN_ARM64 || 'qemu-system-aarch64';
-  const adbBin = process.env.ADB_BIN || 'adb';
+  const qemuX86Bin = resolveRuntimeBinary(process.env.QEMU_BIN_X86_64 || 'qemu-system-x86_64');
+  const qemuArmBin = resolveRuntimeBinary(process.env.QEMU_BIN_ARM64 || 'qemu-system-aarch64');
+  const adbBin = resolveRuntimeBinary(process.env.ADB_BIN || 'adb');
 
   const qemuX86Ver = getCommandVersion(qemuX86Bin);
   const qemuArmVer = getCommandVersion(qemuArmBin);

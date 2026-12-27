@@ -234,7 +234,7 @@ async function bootstrapServer() {
   });
 
   app.get('/api/system/qemu-setup', requireAuth, async (_req, res) => {
-    const state = await qemuInstaller.inspect();
+    const state = await qemuInstaller.ensureRuntimeStarted('user_visit');
     res.json({ setup: state });
   });
 
@@ -2264,6 +2264,10 @@ async function bootstrapServer() {
     console.log(
       `[Host Probe] mode=${caps.recommendedRuntimeMode}, kvm=${caps.kvmAvailable}, qemu_x86=${caps.qemuX86Available}, adb=${caps.adbAvailable}, images=${caps.androidImagesFound.length}`,
     );
+    // Run non-blocking, single-flight environment check & automatic setup on server boot
+    void qemuInstaller.ensureRuntimeStarted('boot').catch((err) => {
+      console.error('[QEMU Setup] Boot inspection warning:', err);
+    });
   });
 
   const shutdown = () => {

@@ -1,9 +1,9 @@
 // server.ts
 import "dotenv/config";
-import crypto6 from "node:crypto";
-import fs7 from "node:fs";
+import crypto7 from "node:crypto";
+import fs8 from "node:fs";
 import http from "node:http";
-import path6 from "node:path";
+import path7 from "node:path";
 import cookieParser from "cookie-parser";
 import express from "express";
 import multer from "multer";
@@ -294,49 +294,57 @@ import crypto2 from "node:crypto";
 
 // server/defaultTerms.ts
 var DEFAULT_TERMS_DOCUMENT = {
-  version: "1.0.0",
+  version: "1.1.0",
   updatedAt: "2026-12-27T00:00:00.000Z",
   title: "\u0110i\u1EC1u kho\u1EA3n & Ch\xEDnh s\xE1ch Moon Studio CloudPhone",
   sections: [
     {
       id: "terms-of-use",
-      title: "1. \u0110i\u1EC1u kho\u1EA3n s\u1EED d\u1EE5ng",
-      body: "Khi t\u1EA1o t\xE0i kho\u1EA3n v\xE0 s\u1EED d\u1EE5ng Moon Studio CloudPhone, b\u1EA1n \u0111\u1ED3ng \xFD tu\xE2n th\u1EE7 ph\xE1p lu\u1EADt hi\u1EC7n h\xE0nh v\xE0 kh\xF4ng s\u1EED d\u1EE5ng m\xE1y \u1EA3o v\xE0o m\u1EE5c \u0111\xEDch gian l\u1EADn, ph\xE1t t\xE1n m\xE3 \u0111\u1ED9c, t\u1EA5n c\xF4ng m\u1EA1ng ho\u1EB7c x\xE2m ph\u1EA1m quy\u1EC1n c\u1EE7a b\xEAn th\u1EE9 ba. T\xE0i kho\u1EA3n vi ph\u1EA1m c\xF3 th\u1EC3 b\u1ECB t\u1EA1m kh\xF3a ho\u1EB7c ch\u1EA5m d\u1EE9t theo quy tr\xECnh qu\u1EA3n tr\u1ECB."
+      title: "1. \u0110i\u1EC1u kho\u1EA3n s\u1EED d\u1EE5ng & H\xE0nh vi b\u1ECB nghi\xEAm c\u1EA5m",
+      body: `Khi t\u1EA1o t\xE0i kho\u1EA3n v\xE0 s\u1EED d\u1EE5ng Moon Studio CloudPhone, b\u1EA1n \u0111\u1ED3ng \xFD tu\xE2n th\u1EE7 ph\xE1p lu\u1EADt hi\u1EC7n h\xE0nh v\xE0 kh\xF4ng th\u1EF1c hi\u1EC7n b\u1EA5t k\u1EF3 h\xE0nh vi n\xE0o sau \u0111\xE2y:
+\u2022 \u0110\xE0o ti\u1EC1n \u0111i\u1EC7n t\u1EED (crypto mining) ho\u1EB7c ch\u1EA1y t\xE1c v\u1EE5 g\xE2y ti\xEAu hao t\xE0i nguy\xEAn b\u1EA5t th\u01B0\u1EDDng.
+\u2022 T\u1EA1o t\xE0i kho\u1EA3n \u1EA3o h\xE0ng lo\u1EA1t ho\u1EB7c gian l\u1EADn gi\u1EDBi h\u1EA1n quota.
+\u2022 Qu\xE9t c\u1ED5ng (port scanning), qu\xE9t m\u1EA1ng tr\xE1i ph\xE9p ho\u1EB7c t\u1EA5n c\xF4ng m\u1EA1ng (DDoS, khai th\xE1c l\u1ED7 h\u1ED5ng).
+\u2022 Ph\xE1t t\xE1n m\xE3 \u0111\u1ED9c, ph\u1EA7n m\u1EC1m gi\xE1n \u0111i\u1EC7p, phishing ho\u1EB7c spam.
+\u2022 G\xE2y qu\xE1 t\u1EA3i h\u1EC7 th\u1ED1ng ho\u1EB7c v\u01B0\u1EE3t qu\xE1 gi\u1EDBi h\u1EA1n CPU, RAM, l\u01B0u tr\u1EEF \u0111\u01B0\u1EE3c c\u1EA5p.
+\u2022 Th\u1EF1c hi\u1EC7n h\xE0nh vi vi ph\u1EA1m ph\xE1p lu\u1EADt ho\u1EB7c c\u1ED1 t\xECnh n\xE9 tr\xE1nh h\u1EC7 th\u1ED1ng ch\u1ED1ng l\u1EA1m d\u1EE5ng c\u1EE7a d\u1ECBch v\u1EE5 kh\xE1c.
+
+L\u01B0u \xFD: N\u1EC1n t\u1EA3ng kh\xF4ng c\u1EA5m vi\u1EC7c c\xE0i \u0111\u1EB7t \u1EE9ng d\u1EE5ng APK h\u1EE3p ph\xE1p ho\u1EB7c qu\u1EA3n tr\u1ECB, ki\u1EC3m th\u1EED Android th\xF4ng th\u01B0\u1EDDng tr\xEAn CloudPhone c\u1EE7a b\u1EA1n.`
     },
     {
       id: "privacy",
       title: "2. Ch\xEDnh s\xE1ch quy\u1EC1n ri\xEAng t\u01B0",
-      body: "Ch\xFAng t\xF4i ch\u1EC9 thu th\u1EADp th\xF4ng tin c\u1EA7n thi\u1EBFt \u0111\u1EC3 v\u1EADn h\xE0nh t\xE0i kho\u1EA3n v\xE0 d\u1ECBch v\u1EE5: t\xEAn hi\u1EC3n th\u1ECB, t\xEAn @, \u0111\u1ECBa ch\u1EC9 Gmail (n\u1EBFu b\u1EA1n li\xEAn k\u1EBFt), nh\u1EADt k\xFD k\u1EF9 thu\u1EADt m\xE1y \u1EA3o v\xE0 tr\u1EA1ng th\xE1i phi\xEAn \u0111\u0103ng nh\u1EADp. M\u1EADt kh\u1EA9u lu\xF4n \u0111\u01B0\u1EE3c b\u0103m b\u1EB1ng scrypt k\xE8m salt ng\u1EABu nhi\xEAn. D\u1EEF li\u1EC7u Camera v\xE0 Microphone ch\u1EC9 \u0111\u01B0\u1EE3c truy\u1EC1n tr\u1EF1c ti\u1EBFp khi b\u1EA1n ch\u1EE7 \u0111\u1ED9ng c\u1EA5p quy\u1EC1n v\xE0 kh\xF4ng \u0111\u01B0\u1EE3c ghi \xE2m hay l\u01B0u tr\u1EEF ngo\xE0i m\u1EE5c \u0111\xEDch passthrough."
+      body: "Ch\xFAng t\xF4i ch\u1EC9 thu th\u1EADp th\xF4ng tin c\u1EA7n thi\u1EBFt \u0111\u1EC3 v\u1EADn h\xE0nh t\xE0i kho\u1EA3n v\xE0 d\u1ECBch v\u1EE5: t\xEAn hi\u1EC3n th\u1ECB, t\xEAn @, \u0111\u1ECBa ch\u1EC9 Gmail (n\u1EBFu b\u1EA1n li\xEAn k\u1EBFt), nh\u1EADt k\xFD k\u1EF9 thu\u1EADt m\xE1y \u1EA3o v\xE0 tr\u1EA1ng th\xE1i phi\xEAn \u0111\u0103ng nh\u1EADp. M\u1EADt kh\u1EA9u lu\xF4n \u0111\u01B0\u1EE3c b\u0103m an to\xE0n b\u1EB1ng salt ng\u1EABu nhi\xEAn. D\u1EEF li\u1EC7u Camera v\xE0 Microphone ch\u1EC9 \u0111\u01B0\u1EE3c truy\u1EC1n tr\u1EF1c ti\u1EBFp khi b\u1EA1n ch\u1EE7 \u0111\u1ED9ng c\u1EA5p quy\u1EC1n v\xE0 kh\xF4ng \u0111\u01B0\u1EE3c ghi \xE2m hay l\u01B0u tr\u1EEF ngo\xE0i m\u1EE5c \u0111\xEDch s\u1EED d\u1EE5ng tr\u1EF1c ti\u1EBFp."
     },
     {
       id: "data-storage",
       title: "3. Ch\xEDnh s\xE1ch l\u01B0u tr\u1EEF d\u1EEF li\u1EC7u",
-      body: "M\u1ED7i m\xE1y CloudPhone c\xF3 v\xF9ng l\u01B0u tr\u1EEF t\u1EC7p ri\xEAng t\u1EA1i th\u01B0 m\u1EE5c m\xE1y ch\u1EE7 \u0111\u01B0\u1EE3c c\xF4 l\u1EADp. D\u1EEF li\u1EC7u c\xF3 th\u1EC3 b\u1ECB \u1EA3nh h\u01B0\u1EDFng khi m\xE1y ch\u1EE7 v\u1EADt l\xFD ho\u1EB7c h\u1EA1 t\u1EA7ng hosting g\u1EB7p s\u1EF1 c\u1ED1 n\u1EBFu ch\u01B0a c\xF3 b\u1EA3n sao l\u01B0u (backup). B\u1EA1n n\xEAn ch\u1EE7 \u0111\u1ED9ng t\u1EA3i v\u1EC1 c\xE1c t\u1EC7p quan tr\u1ECDng."
+      body: "M\u1ED7i m\xE1y CloudPhone c\xF3 v\xF9ng l\u01B0u tr\u1EEF t\u1EC7p ri\xEAng \u0111\u01B0\u1EE3c c\xF4 l\u1EADp. D\u1EEF li\u1EC7u c\xF3 th\u1EC3 b\u1ECB \u1EA3nh h\u01B0\u1EDFng khi m\xE1y ch\u1EE7 g\u1EB7p s\u1EF1 c\u1ED1 n\u1EBFu ch\u01B0a c\xF3 b\u1EA3n sao l\u01B0u. B\u1EA1n n\xEAn ch\u1EE7 \u0111\u1ED9ng t\u1EA3i v\u1EC1 c\xE1c t\u1EC7p quan tr\u1ECDng."
     },
     {
       id: "guest-policy",
       title: "4. Ch\xEDnh s\xE1ch t\xE0i kho\u1EA3n kh\xE1ch",
-      body: "Ng\u01B0\u1EDDi d\xF9ng c\xF3 th\u1EC3 t\u1EA1o t\xE0i kho\u1EA3n kh\xE1ch m\xE0 kh\xF4ng li\xEAn k\u1EBFt email. T\xE0i kho\u1EA3n kh\xE1ch ch\u01B0a li\xEAn k\u1EBFt Gmail sau 30 ng\xE0y c\xF3 th\u1EC3 b\u1ECB t\u1EF1 \u0111\u1ED9ng x\xF3a c\xF9ng to\xE0n b\u1ED9 d\u1EEF li\u1EC7u v\xE0 m\xE1y \u1EA3o thu\u1ED9c t\xE0i kho\u1EA3n \u0111\xF3. B\u1EA1n c\xF3 th\u1EC3 li\xEAn k\u1EBFt Gmail b\u1EA5t k\u1EF3 l\xFAc n\xE0o t\u1EA1i Settings \u2192 Security \u2192 Link Gmail \u0111\u1EC3 ng\u1EEBng \xE1p d\u1EE5ng ch\xEDnh s\xE1ch x\xF3a 30 ng\xE0y."
+      body: "Ng\u01B0\u1EDDi d\xF9ng c\xF3 th\u1EC3 t\u1EA1o t\xE0i kho\u1EA3n kh\xE1ch m\xE0 kh\xF4ng li\xEAn k\u1EBFt email. T\xE0i kho\u1EA3n kh\xE1ch ch\u01B0a li\xEAn k\u1EBFt Gmail sau 30 ng\xE0y c\xF3 th\u1EC3 b\u1ECB t\u1EF1 \u0111\u1ED9ng x\xF3a c\xF9ng to\xE0n b\u1ED9 d\u1EEF li\u1EC7u v\xE0 m\xE1y \u1EA3o thu\u1ED9c t\xE0i kho\u1EA3n \u0111\xF3. B\u1EA1n c\xF3 th\u1EC3 li\xEAn k\u1EBFt Gmail b\u1EA5t k\u1EF3 l\xFAc n\xE0o t\u1EA1i C\xE0i \u0111\u1EB7t \u2192 B\u1EA3o m\u1EADt \u2192 Li\xEAn k\u1EBFt Gmail."
     },
     {
       id: "account-deletion",
       title: "5. Ch\xEDnh s\xE1ch x\xF3a t\xE0i kho\u1EA3n",
-      body: "B\u1EA1n c\xF3 quy\u1EC1n t\u1EF1 x\xF3a t\xE0i kho\u1EA3n trong Settings \u2192 Account sau khi x\xE1c nh\u1EADn m\u1EADt kh\u1EA9u. Khi x\xF3a, to\xE0n b\u1ED9 m\xE1y \u1EA3o, t\u1EC7p l\u01B0u tr\u1EEF trong /storage/emulated/0, logs v\xE0 phi\xEAn \u0111\u0103ng nh\u1EADp li\xEAn quan s\u1EBD b\u1ECB x\xF3a v\u0129nh vi\u1EC5n."
+      body: "B\u1EA1n c\xF3 quy\u1EC1n t\u1EF1 x\xF3a t\xE0i kho\u1EA3n trong C\xE0i \u0111\u1EB7t \u2192 T\xE0i kho\u1EA3n sau khi x\xE1c nh\u1EADn m\u1EADt kh\u1EA9u. Khi x\xF3a, to\xE0n b\u1ED9 m\xE1y \u1EA3o, t\u1EC7p l\u01B0u tr\u1EEF, nh\u1EADt k\xFD v\xE0 phi\xEAn \u0111\u0103ng nh\u1EADp li\xEAn quan s\u1EBD b\u1ECB x\xF3a v\u0129nh vi\u1EC5n."
     },
     {
       id: "cloudphone-policy",
       title: "6. Ch\xEDnh s\xE1ch CloudPhone & Android",
-      body: "Moon Studio CloudPhone \u01B0u ti\xEAn ch\u1EA1y Android 15 AOSP v\u1EDBi c\u1EA5u h\xECnh ph\u1EA7n c\u1EE9ng ki\u1EC3u Google Pixel th\xF4ng qua QEMU (h\u1ED7 tr\u1EE3 c\u1EA3 ch\u1EBF \u0111\u1ED9 NO KVM / TCG l\u1EABn KVM t\xF9y ch\u1ECDn). Ch\xFAng t\xF4i kh\xF4ng qu\u1EA3ng c\xE1o ho\u1EB7c tuy\xEAn b\u1ED1 \u0111\xE2y l\xE0 firmware Google Pixel \u0111\u1ED9c quy\u1EC1n ch\xEDnh th\u1EE9c."
+      body: "Moon Studio CloudPhone cung c\u1EA5p m\xE1y \u0111i\u1EC7n tho\u1EA1i Android 15 (AOSP) v\u1EDBi h\u1ED3 s\u01A1 hi\u1EC3n th\u1ECB phong c\xE1ch Google Pixel. Ch\xFAng t\xF4i kh\xF4ng qu\u1EA3ng c\xE1o ho\u1EB7c tuy\xEAn b\u1ED1 \u0111\xE2y l\xE0 firmware Google Pixel \u0111\u1ED9c quy\u1EC1n ch\xEDnh th\u1EE9c."
     },
     {
       id: "resource-policy",
       title: "7. Ch\xEDnh s\xE1ch s\u1EED d\u1EE5ng t\xE0i nguy\xEAn",
-      body: "M\u1ED7i t\xE0i kho\u1EA3n m\u1EB7c \u0111\u1ECBnh \u0111\u01B0\u1EE3c t\u1EA1o t\u1ED1i \u0111a 3 m\xE1y CloudPhone v\u1EDBi gi\u1EDBi h\u1EA1n CPU, RAM v\xE0 dung l\u01B0\u1EE3ng \u1ED5 \u0111\u0129a do m\xE1y ch\u1EE7 quy \u0111\u1ECBnh nh\u1EB1m \u0111\u1EA3m b\u1EA3o t\xEDnh \u1ED5n \u0111\u1ECBnh chung. Qu\u1EA3n tr\u1ECB vi\xEAn c\xF3 th\u1EC3 \u0111i\u1EC1u ch\u1EC9nh gi\u1EDBi h\u1EA1n t\xE0i nguy\xEAn cho t\u1EEBng t\xE0i kho\u1EA3n khi c\u1EA7n thi\u1EBFt."
+      body: "M\u1ED7i t\xE0i kho\u1EA3n m\u1EB7c \u0111\u1ECBnh \u0111\u01B0\u1EE3c t\u1EA1o t\u1ED1i \u0111a 3 m\xE1y CloudPhone v\u1EDBi gi\u1EDBi h\u1EA1n CPU, RAM v\xE0 dung l\u01B0\u1EE3ng \u1ED5 \u0111\u0129a do h\u1EC7 th\u1ED1ng quy \u0111\u1ECBnh nh\u1EB1m \u0111\u1EA3m b\u1EA3o t\xEDnh \u1ED5n \u0111\u1ECBnh chung. Qu\u1EA3n tr\u1ECB vi\xEAn c\xF3 th\u1EC3 \u0111i\u1EC1u ch\u1EC9nh gi\u1EDBi h\u1EA1n t\xE0i nguy\xEAn cho t\u1EEBng t\xE0i kho\u1EA3n khi c\u1EA7n thi\u1EBFt."
     },
     {
       id: "security-policy",
       title: "8. Ch\xEDnh s\xE1ch b\u1EA3o m\u1EADt",
-      body: "Ng\u01B0\u1EDDi d\xF9ng ch\u1ECBu tr\xE1ch nhi\u1EC7m b\u1EA3o v\u1EC7 m\u1EADt kh\u1EA9u v\xE0 thi\u1EBFt b\u1ECB \u0111\u0103ng nh\u1EADp c\u1EE7a m\xECnh. Kh\xF4ng chia s\u1EBB phi\xEAn \u0111\u0103ng nh\u1EADp ho\u1EB7c kh\xF3a b\u1EA3o m\u1EADt cho ng\u01B0\u1EDDi kh\xE1c. N\u1EBFu nghi ng\u1EDD truy c\u1EADp tr\xE1i ph\xE9p, h\xE3y \u0111\u1ED5i m\u1EADt kh\u1EA9u v\xE0 s\u1EED d\u1EE5ng t\xEDnh n\u0103ng \u0111\u0103ng xu\u1EA5t kh\u1ECFi c\xE1c phi\xEAn kh\xE1c trong Settings \u2192 Security."
+      body: "Ng\u01B0\u1EDDi d\xF9ng ch\u1ECBu tr\xE1ch nhi\u1EC7m b\u1EA3o v\u1EC7 m\u1EADt kh\u1EA9u v\xE0 thi\u1EBFt b\u1ECB \u0111\u0103ng nh\u1EADp c\u1EE7a m\xECnh. Kh\xF4ng chia s\u1EBB phi\xEAn \u0111\u0103ng nh\u1EADp ho\u1EB7c kh\xF3a b\u1EA3o m\u1EADt cho ng\u01B0\u1EDDi kh\xE1c. N\u1EBFu nghi ng\u1EDD truy c\u1EADp tr\xE1i ph\xE9p, h\xE3y \u0111\u1ED5i m\u1EADt kh\u1EA9u v\xE0 \u0111\u0103ng xu\u1EA5t kh\u1ECFi c\xE1c phi\xEAn kh\xE1c trong C\xE0i \u0111\u1EB7t \u2192 B\u1EA3o m\u1EADt."
     },
     {
       id: "support-policy",
@@ -346,7 +354,16 @@ var DEFAULT_TERMS_DOCUMENT = {
     {
       id: "root-apk-policy",
       title: "10. Quy \u0111\u1ECBnh s\u1EED d\u1EE5ng Root v\xE0 APK",
-      body: "B\u1EA1n ho\xE0n to\xE0n ch\u1ECBu tr\xE1ch nhi\u1EC7m \u0111\u1ED1i v\u1EDBi m\u1ECDi t\u1EC7p APK, \u1EE9ng d\u1EE5ng v\xE0 d\u1EEF li\u1EC7u c\xE0i \u0111\u1EB7t tr\xEAn CloudPhone c\u1EE7a m\xECnh. H\u1EC7 th\u1ED1ng ki\u1EC3m tra c\u1EA5u tr\xFAc ZIP/AndroidManifest.xml v\xE0 t\u1EEB ch\u1ED1i t\u1EC7p Windows EXE ng\u1EE5y trang \u0111\u1EC3 b\u1EA3o v\u1EC7 m\xE1y \u1EA3o. Quy\u1EC1n Root ch\u1EC9 th\u1EF1c thi th\u1EADt khi image Android \u0111\u01B0\u1EE3c c\u1EA5u h\xECnh h\u1ED7 tr\u1EE3 su binary."
+      body: "B\u1EA1n ho\xE0n to\xE0n ch\u1ECBu tr\xE1ch nhi\u1EC7m \u0111\u1ED1i v\u1EDBi m\u1ECDi t\u1EC7p APK, \u1EE9ng d\u1EE5ng v\xE0 d\u1EEF li\u1EC7u c\xE0i \u0111\u1EB7t tr\xEAn CloudPhone c\u1EE7a m\xECnh. H\u1EC7 th\u1ED1ng t\u1EF1 ki\u1EC3m tra c\u1EA5u tr\xFAc t\u1EC7p APK h\u1EE3p l\u1EC7 v\xE0 t\u1EEB ch\u1ED1i t\u1EC7p Windows EXE ng\u1EE5y trang \u0111\u1EC3 b\u1EA3o v\u1EC7 m\xE1y \u1EA3o."
+    },
+    {
+      id: "abuse-suspension-appeal",
+      title: "11. Ph\xE1t hi\u1EC7n l\u1EA1m d\u1EE5ng, T\u1EA1m kh\xF3a & Kh\xE1ng c\xE1o",
+      body: `Moon Studio kh\xF4ng t\u1EF1 \u0111\u1ED9ng k\u1EBFt lu\u1EADn vi ph\u1EA1m ch\u1EC9 d\u1EF1a tr\xEAn m\u1ED9t d\u1EA5u hi\u1EC7u \u0111\u01A1n l\u1EBB. M\u1ECDi quy\u1EBFt \u0111\u1ECBnh x\u1EED l\xFD vi ph\u1EA1m \u0111\u1EC1u c\u1EA7n b\u1EB1ng ch\u1EE9ng v\xE0 nh\u1EADt k\xFD ghi nh\u1EADn r\xF5 r\xE0ng.
+
+C\xE1c m\u1EE9c t\u1EA1m kh\xF3a t\xE0i kho\u1EA3n c\xF3 th\u1EC3 \xE1p d\u1EE5ng: 24 gi\u1EDD, 48 gi\u1EDD, 72 gi\u1EDD, 7 ng\xE0y, 15 ng\xE0y ho\u1EB7c 30 ng\xE0y.
+
+Quy\u1EC1n kh\xE1ng c\xE1o: N\u1EBFu t\xE0i kho\u1EA3n c\u1EE7a b\u1EA1n b\u1ECB t\u1EA1m kh\xF3a v\xE0 b\u1EA1n cho r\u1EB1ng c\xF3 nh\u1EA7m l\u1EABn, b\u1EA1n c\xF3 quy\u1EC1n g\u1EEDi \u0111\u01A1n kh\xE1ng c\xE1o tr\u1EF1c ti\u1EBFp ngay t\u1EA1i m\xE0n h\xECnh \u0111\u0103ng nh\u1EADp ho\u1EB7c qua email thienanaccphu12@gmail.com k\xE8m m\xE3 t\xE0i kho\u1EA3n v\xE0 gi\u1EA3i th\xEDch chi ti\u1EBFt. Qu\u1EA3n tr\u1ECB vi\xEAn s\u1EBD xem x\xE9t b\u1EB1ng ch\u1EE9ng v\xE0 ph\u1EA3n h\u1ED3i k\u1EBFt qu\u1EA3.`
     }
   ]
 };
@@ -356,6 +373,7 @@ var DATA_DIR = path.resolve(process.env.DATA_DIR || "./data");
 var DB_PATH = path.join(DATA_DIR, "db.json");
 var VMS_DIR = path.join(DATA_DIR, "vms");
 var IMAGES_DIR = path.resolve(process.env.ANDROID_IMAGES_DIR || path.join(DATA_DIR, "images"));
+var RUNTIME_DIR = path.resolve(process.env.QEMU_RUNTIME_DIR || path.join(DATA_DIR, "runtime"));
 var BACKUPS_DIR = path.join(DATA_DIR, "backups");
 var DEFAULT_PREFS = {
   vmLifecycle: true,
@@ -422,15 +440,33 @@ function defaultVmNetworkConfig() {
   };
 }
 function ensureBaseDirs() {
-  for (const dir of [DATA_DIR, VMS_DIR, IMAGES_DIR, BACKUPS_DIR]) {
+  for (const dir of [DATA_DIR, VMS_DIR, IMAGES_DIR, RUNTIME_DIR, BACKUPS_DIR]) {
     if (!fs2.existsSync(dir)) {
       fs2.mkdirSync(dir, { recursive: true });
     }
   }
 }
+function defaultProxyProviderConfig() {
+  const customUrl = process.env.PROXY_PROVIDER_API_URL?.trim() || "";
+  const apiToken = process.env.PROXY_PROVIDER_API_KEY?.trim() || null;
+  const subAccountId = process.env.PROXYSCRAPE_SUBACCOUNT_ID?.trim() || "";
+  return {
+    mode: customUrl ? "custom_url" : apiToken && subAccountId ? "proxyscrape_account" : "proxyscrape_free",
+    providerName: process.env.PROXY_PROVIDER_NAME?.trim() || "ProxyScrape",
+    apiToken,
+    subAccountId,
+    protocol: "all",
+    country: "all",
+    customApiUrl: customUrl,
+    enabled: true,
+    lastTestedAt: null,
+    lastTestOk: null,
+    lastTestMessage: null
+  };
+}
 function emptyDb() {
   return {
-    version: 3,
+    version: 4,
     users: [],
     sessions: [],
     pushDevices: [],
@@ -442,7 +478,11 @@ function emptyDb() {
     logsByVm: {},
     proxyPool: [],
     proxySecretsByVm: {},
+    proxyProviderConfig: defaultProxyProviderConfig(),
     networkHistory: [],
+    abuseIncidents: [],
+    appeals: [],
+    adminAuditLogs: [],
     adminConfig: {
       claimed: false,
       claimedEmail: null,
@@ -487,7 +527,14 @@ var PersistentStore = class {
         pushDevices: parsed.pushDevices || [],
         proxyPool: parsed.proxyPool || [],
         proxySecretsByVm: parsed.proxySecretsByVm || {},
-        networkHistory: parsed.networkHistory || []
+        proxyProviderConfig: {
+          ...defaultProxyProviderConfig(),
+          ...parsed.proxyProviderConfig || {}
+        },
+        networkHistory: parsed.networkHistory || [],
+        abuseIncidents: parsed.abuseIncidents || [],
+        appeals: parsed.appeals || [],
+        adminAuditLogs: parsed.adminAuditLogs || []
       };
     } catch (err) {
       if (fs2.existsSync(DB_PATH)) {
@@ -538,6 +585,14 @@ var PersistentStore = class {
         changed = true;
       }
     }
+    if (!this.data.terms || this.data.terms.version === "1.0.0") {
+      this.data.terms = DEFAULT_TERMS_DOCUMENT;
+      changed = true;
+    }
+    if ((this.data.version || 1) < 4) {
+      this.data.version = 4;
+      changed = true;
+    }
     if (changed) this.scheduleSave();
   }
   writeAtomic(payload) {
@@ -587,6 +642,8 @@ var PersistentStore = class {
       avatarUrl: user.avatarUrl,
       role: user.role,
       suspended: user.suspended,
+      suspendedUntil: user.suspendedUntil || null,
+      suspensionReason: user.suspensionReason || null,
       vmQuota: user.vmQuota,
       maxCpuPerVm: user.maxCpuPerVm,
       maxRamMbPerVm: user.maxRamMbPerVm,
@@ -597,6 +654,19 @@ var PersistentStore = class {
       preferences: { ...DEFAULT_USER_PREFERENCES, ...user.preferences },
       onboarding: { ...DEFAULT_ONBOARDING, ...user.onboarding }
     };
+  }
+  recordAuditLog(entry) {
+    const full = {
+      id: `aud_${crypto2.randomUUID().slice(0, 12)}`,
+      timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+      ...entry
+    };
+    this.data.adminAuditLogs.unshift(full);
+    if (this.data.adminAuditLogs.length > 500) {
+      this.data.adminAuditLogs = this.data.adminAuditLogs.slice(0, 500);
+    }
+    this.scheduleSave();
+    return full;
   }
   recordError(err, context) {
     const errorObj = err instanceof Error ? err : new Error(String(err));
@@ -629,7 +699,9 @@ var PersistentStore = class {
       category,
       title,
       message,
+      vmId: extra?.vmId || null,
       vmDisplayId: extra?.vmDisplayId || null,
+      actionKind: extra?.actionKind || "none",
       actionLabel: extra?.actionLabel || null,
       proxyWarning: extra?.proxyWarning || null,
       read: false,
@@ -819,6 +891,20 @@ function verifyCsrfForCookies(req) {
     return false;
   }
 }
+function isSuspensionActive(user) {
+  if (!user.suspended) return false;
+  if (user.suspendedUntil) {
+    const exp = Date.parse(user.suspendedUntil);
+    if (!Number.isNaN(exp) && exp <= Date.now()) {
+      user.suspended = false;
+      user.suspendedUntil = null;
+      user.suspensionReason = null;
+      store.scheduleSave();
+      return false;
+    }
+  }
+  return true;
+}
 function requireAuth(req, res, next) {
   if (!verifyCsrfForCookies(req)) {
     res.status(403).json({ error: "Y\xEAu c\u1EA7u kh\xF4ng h\u1EE3p l\u1EC7 (ki\u1EC3m tra ngu\u1ED3n g\u1ED1c th\u1EA5t b\u1EA1i)." });
@@ -830,8 +916,13 @@ function requireAuth(req, res, next) {
     res.status(401).json({ error: "Vui l\xF2ng \u0111\u0103ng nh\u1EADp \u0111\u1EC3 ti\u1EBFp t\u1EE5c." });
     return;
   }
-  if (resolved.user.suspended) {
-    res.status(403).json({ error: "T\xE0i kho\u1EA3n c\u1EE7a b\u1EA1n \u0111\xE3 b\u1ECB t\u1EA1m kh\xF3a. Vui l\xF2ng li\xEAn h\u1EC7 b\u1ED9 ph\u1EADn h\u1ED7 tr\u1EE3." });
+  if (isSuspensionActive(resolved.user)) {
+    res.status(403).json({
+      error: "T\xE0i kho\u1EA3n c\u1EE7a b\u1EA1n \u0111\xE3 b\u1ECB t\u1EA1m kh\xF3a. B\u1EA1n c\xF3 th\u1EC3 g\u1EEDi kh\xE1ng c\xE1o \u0111\u1EC3 \u0111\u01B0\u1EE3c xem x\xE9t.",
+      suspended: true,
+      suspendedUntil: resolved.user.suspendedUntil || null,
+      suspensionReason: resolved.user.suspensionReason || null
+    });
     return;
   }
   req.user = resolved.user;
@@ -884,6 +975,32 @@ import fs3 from "node:fs";
 import os from "node:os";
 import path2 from "node:path";
 import { execFileSync } from "node:child_process";
+function resolveRuntimeBinary(name) {
+  if (path2.isAbsolute(name) && fs3.existsSync(name)) return name;
+  const localCandidate = path2.join(RUNTIME_DIR, "bin", name);
+  if (fs3.existsSync(localCandidate)) return localCandidate;
+  return name;
+}
+function isLikelyValidDiskImageFile(filePath) {
+  try {
+    const stat = fs3.statSync(filePath);
+    if (!stat.isFile() || stat.size < 1024 * 1024) return false;
+    const fd = fs3.openSync(filePath, "r");
+    try {
+      const head = Buffer.alloc(64);
+      const read = fs3.readSync(fd, head, 0, 64, 0);
+      const sample = head.subarray(0, read).toString("utf8").trimStart().toLowerCase();
+      if (sample.startsWith("<!doctype") || sample.startsWith("<html") || sample.startsWith('{"error"')) {
+        return false;
+      }
+      return true;
+    } finally {
+      fs3.closeSync(fd);
+    }
+  } catch {
+    return false;
+  }
+}
 function getCommandVersion(bin, args = ["--version"]) {
   try {
     const out = execFileSync(bin, args, {
@@ -893,6 +1010,10 @@ function getCommandVersion(bin, args = ["--version"]) {
     return out || "installed";
   } catch {
     try {
+      if (path2.isAbsolute(bin)) {
+        fs3.accessSync(bin, fs3.constants.X_OK);
+        return "installed";
+      }
       execFileSync("which", [bin], { stdio: "ignore", timeout: 1500 });
       return "installed";
     } catch {
@@ -925,23 +1046,26 @@ function checkDiskSpaceMb(targetPath) {
 function findAndroidImages() {
   const found = [];
   const configured = process.env.ANDROID_IMAGE_PATH?.trim();
-  if (configured && fs3.existsSync(configured)) {
+  if (configured && fs3.existsSync(configured) && isLikelyValidDiskImageFile(configured)) {
     found.push(configured);
   }
   if (fs3.existsSync(IMAGES_DIR)) {
     const entries = fs3.readdirSync(IMAGES_DIR, { withFileTypes: true });
     for (const entry of entries) {
       if (entry.isFile() && /\.(img|qcow2|iso|raw)$/i.test(entry.name)) {
-        found.push(path2.join(IMAGES_DIR, entry.name));
+        const full = path2.join(IMAGES_DIR, entry.name);
+        if (isLikelyValidDiskImageFile(full)) {
+          found.push(full);
+        }
       }
     }
   }
   return found;
 }
 function probeHostCapabilities() {
-  const qemuX86Bin = process.env.QEMU_BIN_X86_64 || "qemu-system-x86_64";
-  const qemuArmBin = process.env.QEMU_BIN_ARM64 || "qemu-system-aarch64";
-  const adbBin = process.env.ADB_BIN || "adb";
+  const qemuX86Bin = resolveRuntimeBinary(process.env.QEMU_BIN_X86_64 || "qemu-system-x86_64");
+  const qemuArmBin = resolveRuntimeBinary(process.env.QEMU_BIN_ARM64 || "qemu-system-aarch64");
+  const adbBin = resolveRuntimeBinary(process.env.ADB_BIN || "adb");
   const qemuX86Ver = getCommandVersion(qemuX86Bin);
   const qemuArmVer = getCommandVersion(qemuArmBin);
   const adbVer = getCommandVersion(adbBin, ["version"]);
@@ -1275,26 +1399,189 @@ function parseProviderProxyPayload(payload, defaultProvider) {
   }
   return parsed;
 }
-async function fetchFromProxyProviderApi() {
-  const apiUrl = process.env.PROXY_PROVIDER_API_URL?.trim();
-  const apiKey = process.env.PROXY_PROVIDER_API_KEY?.trim();
-  if (!apiUrl) {
+function sanitizeApiMessage(msg, token) {
+  let out = redactProxySecrets(msg);
+  if (token && token.length >= 6) {
+    out = out.split(token).join("[REDACTED]");
+  }
+  return out;
+}
+function buildProxyScrapeFreeUrl(opts) {
+  const params = new URLSearchParams({
+    request: "display_proxies",
+    protocol: opts.protocol && ["all", "http", "socks5"].includes(opts.protocol) ? opts.protocol : "all",
+    timeout: String(Math.max(1e3, Math.min(2e4, opts.timeoutMs ?? 1e4))),
+    country: opts.country && /^[a-zA-Z]{2}$/.test(opts.country.trim()) ? opts.country.trim().toLowerCase() : "all",
+    ssl: "all",
+    anonymity: "all",
+    format: "json",
+    limit: String(Math.max(1, Math.min(50, opts.limit ?? 25)))
+  });
+  return `https://api.proxyscrape.com/v4/free-proxy-list/get?${params.toString()}`;
+}
+function buildProxyScrapeAccountUrl(opts) {
+  const safeSub = opts.subAccountId.trim().replace(/[^a-zA-Z0-9_-]/g, "");
+  const proto = opts.protocol === "socks5" ? "socks5" : "http";
+  const params = new URLSearchParams({
+    protocol: proto,
+    format: "json",
+    type: "displayproxies"
+  });
+  if (opts.country && /^[a-zA-Z]{2}$/.test(opts.country.trim())) {
+    params.set("country", opts.country.trim().toLowerCase());
+  }
+  return `https://api.proxyscrape.com/v4/account/${safeSub}/datacenter?${params.toString()}`;
+}
+async function fetchFromProxyScrapeFree(opts = {}) {
+  const url = buildProxyScrapeFreeUrl(opts);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 9e3);
+  try {
+    const resp = await fetch(url, {
+      method: "GET",
+      headers: { Accept: "application/json", "User-Agent": "MoonStudio-CloudPhone/2.0" },
+      signal: controller.signal
+    });
+    if (!resp.ok) {
+      return {
+        configured: true,
+        providerName: "ProxyScrape",
+        mode: "proxyscrape_free",
+        proxies: [],
+        error: `ProxyScrape v4 API tr\u1EA3 v\u1EC1 HTTP ${resp.status}.`
+      };
+    }
+    const json = await resp.json();
+    const proxies = parseProviderProxyPayload(json, "ProxyScrape").filter(
+      (p) => isSupportedProxyProtocol(p.protocol)
+    );
+    return {
+      configured: true,
+      providerName: "ProxyScrape",
+      mode: "proxyscrape_free",
+      proxies,
+      error: proxies.length === 0 ? "ProxyScrape kh\xF4ng tr\u1EA3 v\u1EC1 proxy t\u01B0\u01A1ng th\xEDch (HTTP/HTTPS/SOCKS5) \u1EDF th\u1EDDi \u0111i\u1EC3m hi\u1EC7n t\u1EA1i." : void 0
+    };
+  } catch (err) {
+    const raw = err instanceof Error ? err.message : "Kh\xF4ng th\u1EC3 k\u1EBFt n\u1ED1i ProxyScrape v4 API.";
+    return {
+      configured: true,
+      providerName: "ProxyScrape",
+      mode: "proxyscrape_free",
+      proxies: [],
+      error: sanitizeApiMessage(raw)
+    };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+async function fetchFromProxyScrapeAccount(opts) {
+  const token = opts.apiToken.trim();
+  const sub = opts.subAccountId.trim().replace(/[^a-zA-Z0-9_-]/g, "");
+  if (!token || !sub) {
     return {
       configured: false,
-      providerName: null,
+      providerName: "ProxyScrape Account",
+      mode: "proxyscrape_account",
       proxies: [],
-      error: "Ch\u01B0a c\u1EA5u h\xECnh PROXY_PROVIDER_API_URL tr\xEAn m\xE1y ch\u1EE7."
+      error: "C\u1EA7n nh\u1EADp \u0111\u1EA7y \u0111\u1EE7 ProxyScrape API Token v\xE0 Sub-Account ID trong Admin \u2192 Network Management."
     };
+  }
+  const url = buildProxyScrapeAccountUrl({ subAccountId: sub, protocol: opts.protocol, country: opts.country });
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 9e3);
+  try {
+    const resp = await fetch(url, {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+        "api-token": token,
+        "User-Agent": "MoonStudio-CloudPhone/2.0"
+      },
+      signal: controller.signal
+    });
+    if (resp.status === 401 || resp.status === 403) {
+      return {
+        configured: true,
+        providerName: "ProxyScrape Account",
+        mode: "proxyscrape_account",
+        proxies: [],
+        error: `X\xE1c th\u1EF1c ProxyScrape th\u1EA5t b\u1EA1i (HTTP ${resp.status}). Ki\u1EC3m tra l\u1EA1i API Token v\xE0 Sub-Account ID.`
+      };
+    }
+    if (!resp.ok) {
+      return {
+        configured: true,
+        providerName: "ProxyScrape Account",
+        mode: "proxyscrape_account",
+        proxies: [],
+        error: `ProxyScrape Account API tr\u1EA3 v\u1EC1 HTTP ${resp.status}.`
+      };
+    }
+    const json = await resp.json();
+    const proxies = parseProviderProxyPayload(json, "ProxyScrape");
+    return {
+      configured: true,
+      providerName: "ProxyScrape Account",
+      mode: "proxyscrape_account",
+      proxies
+    };
+  } catch (err) {
+    const raw = err instanceof Error ? err.message : "Kh\xF4ng th\u1EC3 k\u1EBFt n\u1ED1i ProxyScrape Account API.";
+    return {
+      configured: true,
+      providerName: "ProxyScrape Account",
+      mode: "proxyscrape_account",
+      proxies: [],
+      error: sanitizeApiMessage(raw, token)
+    };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+async function fetchFromProxyProviderApi(override) {
+  const mode = override?.mode || (process.env.PROXY_PROVIDER_API_URL?.trim() ? "custom_url" : "proxyscrape_free");
+  if (override?.enabled === false) {
+    return {
+      configured: false,
+      providerName: override.providerName || "ProxyScrape",
+      mode,
+      proxies: [],
+      error: "Proxy Provider \u0111ang t\u1EA1m t\u1EAFt trong Admin \u2192 Network Management."
+    };
+  }
+  if (mode === "proxyscrape_free") {
+    return fetchFromProxyScrapeFree({
+      protocol: override?.protocol,
+      country: override?.country
+    });
+  }
+  if (mode === "proxyscrape_account") {
+    return fetchFromProxyScrapeAccount({
+      apiToken: override?.apiToken || process.env.PROXY_PROVIDER_API_KEY?.trim() || "",
+      subAccountId: override?.subAccountId || process.env.PROXYSCRAPE_SUBACCOUNT_ID?.trim() || "",
+      protocol: override?.protocol,
+      country: override?.country
+    });
+  }
+  const apiUrl = (override?.customApiUrl || process.env.PROXY_PROVIDER_API_URL || "").trim();
+  const apiKey = (override?.apiToken ?? process.env.PROXY_PROVIDER_API_KEY ?? "").trim();
+  if (!apiUrl) {
+    return fetchFromProxyScrapeFree({
+      protocol: override?.protocol,
+      country: override?.country
+    });
   }
   if (!isSafeProviderUrl(apiUrl)) {
     return {
       configured: true,
-      providerName: null,
+      providerName: override?.providerName || null,
+      mode: "custom_url",
       proxies: [],
-      error: "PROXY_PROVIDER_API_URL kh\xF4ng h\u1EE3p l\u1EC7 ho\u1EB7c tr\u1ECF t\u1EDBi \u0111\u1ECBa ch\u1EC9 n\u1ED9i b\u1ED9 b\u1ECB ch\u1EB7n."
+      error: "Custom Proxy Provider URL kh\xF4ng h\u1EE3p l\u1EC7 ho\u1EB7c tr\u1ECF t\u1EDBi \u0111\u1ECBa ch\u1EC9 n\u1ED9i b\u1ED9 b\u1ECB ch\u1EB7n."
     };
   }
-  const providerName = process.env.PROXY_PROVIDER_NAME?.trim() || new URL(apiUrl).hostname;
+  const providerName = override?.providerName?.trim() || process.env.PROXY_PROVIDER_NAME?.trim() || new URL(apiUrl).hostname;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 8e3);
   try {
@@ -1307,20 +1594,22 @@ async function fetchFromProxyProviderApi() {
       return {
         configured: true,
         providerName,
+        mode: "custom_url",
         proxies: [],
         error: `Proxy Provider API tr\u1EA3 v\u1EC1 m\xE3 HTTP ${resp.status}.`
       };
     }
     const json = await resp.json();
     const proxies = parseProviderProxyPayload(json, providerName);
-    return { configured: true, providerName, proxies };
+    return { configured: true, providerName, mode: "custom_url", proxies };
   } catch (err) {
     const msg = err instanceof Error ? err.message : "Kh\xF4ng th\u1EC3 truy v\u1EA5n Proxy Provider API.";
     return {
       configured: true,
       providerName,
+      mode: "custom_url",
       proxies: [],
-      error: redactProxySecrets(msg)
+      error: sanitizeApiMessage(msg, apiKey)
     };
   } finally {
     clearTimeout(timer);
@@ -1905,10 +2194,22 @@ var VmManager = class {
     store.pushNotification(
       params.ownerId,
       "vm",
-      "T\u1EA1o CloudPhone th\xE0nh c\xF4ng",
-      `M\xE1y \u1EA3o "${vm.name}" (${displayId}) \u0111\xE3 \u0111\u01B0\u1EE3c kh\u1EDFi t\u1EA1o (${vm.cpuCores} Core, ${vm.ramMb} MB RAM).`,
-      "dashboard",
-      { vmDisplayId: displayId }
+      "CloudPhone Created Successfully!",
+      `CloudPhone c\u1EE7a b\u1EA1n \u0111\xE3 \u0111\u01B0\u1EE3c t\u1EA1o th\xE0nh c\xF4ng!
+
+Machine: ${vm.name}
+Machine ID: ${displayId}
+CPU: ${vm.cpuCores} Cores
+RAM: ${vm.ramMb} MB
+
+CloudPhone c\u1EE7a b\u1EA1n \u0111\xE3 s\u1EB5n s\xE0ng \u0111\u1EC3 kh\u1EDFi \u0111\u1ED9ng.`,
+      "vm",
+      {
+        vmId: vm.id,
+        vmDisplayId: displayId,
+        actionKind: "open_vm",
+        actionLabel: "M\u1EDF m\xE1y ngay"
+      }
     );
     this.emitVm(vm);
     return vm;
@@ -1963,7 +2264,7 @@ var VmManager = class {
         failureMsg.title,
         failureMsg.body,
         "support",
-        { vmDisplayId: vm.displayId, actionLabel: failureMsg.actionLabel }
+        { vmId: vm.id, vmDisplayId: vm.displayId, actionKind: "support", actionLabel: failureMsg.actionLabel }
       );
       dispatchDevicePush(ntf, store.db.pushDevices);
       this.emitVm(vm);
@@ -1978,27 +2279,56 @@ var VmManager = class {
       return vm;
     }
     try {
-      const child = spawn(plan.binary, plan.args, {
+      const resolvedBin = resolveRuntimeBinary(plan.binary);
+      const child = spawn(resolvedBin, plan.args, {
         shell: false,
         stdio: ["ignore", "pipe", "pipe"]
       });
       this.processes.set(vm.id, child);
-      vm.pid = child.pid || null;
-      vm.status = "running";
-      vm.startedAt = (/* @__PURE__ */ new Date()).toISOString();
-      vm.uptimeSeconds = 0;
-      vm.runtimeNotice = null;
-      vm.lastErrorCode = null;
+      let spawnFailed = null;
+      let earlyStderr = "";
+      child.once("error", (err) => {
+        spawnFailed = err;
+      });
       child.stdout?.on("data", (chunk) => {
         for (const line of chunk.toString("utf8").split(/\r?\n/)) {
           if (line.trim()) this.appendLog(vm.id, "qemu", "info", line.trim());
         }
       });
       child.stderr?.on("data", (chunk) => {
-        for (const line of chunk.toString("utf8").split(/\r?\n/)) {
+        const text = chunk.toString("utf8");
+        if (earlyStderr.length < 1024) earlyStderr += text;
+        for (const line of text.split(/\r?\n/)) {
           if (line.trim()) this.appendLog(vm.id, "qemu", "warn", line.trim());
         }
       });
+      await new Promise((resolve) => setTimeout(resolve, 700));
+      if (spawnFailed || child.exitCode !== null || child.killed) {
+        this.processes.delete(vm.id);
+        const detail = spawnFailed?.message || earlyStderr.trim() || `QEMU tho\xE1t s\u1EDBm v\u1EDBi m\xE3 ${child.exitCode ?? "unknown"}.`;
+        vm.status = "error";
+        vm.pid = null;
+        vm.startedAt = null;
+        vm.lastErrorCode = "MS-VM-002";
+        vm.lastError = "Kh\xF4ng th\u1EC3 kh\u1EDFi \u0111\u1ED9ng ti\u1EBFn tr\xECnh QEMU. Vui l\xF2ng ki\u1EC3m tra c\u1EA5u h\xECnh m\xE1y ch\u1EE7 ho\u1EB7c li\xEAn h\u1EC7 h\u1ED7 tr\u1EE3.";
+        vm.runtimeNotice = vm.lastError;
+        store.recordError(new Error(detail), {
+          task: "vm_start_spawn_verify",
+          vmId: vm.id,
+          vmDisplayId: vm.displayId,
+          userId: vm.ownerId,
+          errorCode: "MS-VM-002"
+        });
+        this.appendLog(vm.id, "qemu", "error", `[${vm.displayId}] [MS-VM-002] ${detail}`);
+        this.emitVm(vm);
+        return vm;
+      }
+      vm.pid = child.pid || null;
+      vm.status = "running";
+      vm.startedAt = (/* @__PURE__ */ new Date()).toISOString();
+      vm.uptimeSeconds = 0;
+      vm.runtimeNotice = plan.mode === "qemu-tcg" ? "\u0110ang ch\u1EA1y b\u1EB1ng QEMU TCG (NO KVM) \u2014 hi\u1EC7u n\u0103ng c\xF3 th\u1EC3 th\u1EA5p h\u01A1n t\u0103ng t\u1ED1c ph\u1EA7n c\u1EE9ng." : null;
+      vm.lastErrorCode = null;
       child.on("exit", (code, signal) => {
         this.processes.delete(vm.id);
         this.appendLog(
@@ -2066,7 +2396,7 @@ var VmManager = class {
         failureMsg.title,
         failureMsg.body,
         "support",
-        { vmDisplayId: vm.displayId, actionLabel: failureMsg.actionLabel }
+        { vmId: vm.id, vmDisplayId: vm.displayId, actionKind: "support", actionLabel: failureMsg.actionLabel }
       );
       dispatchDevicePush(ntf, store.db.pushDevices);
       this.emitVm(vm);
@@ -2181,16 +2511,47 @@ var VmManager = class {
     if (!vm.sensors) vm.sensors = defaultVmSensors();
     const now = (/* @__PURE__ */ new Date()).toISOString();
     if (payload.action === "shake" || payload.action === "multi_shake") {
+      const count = Math.max(1, Math.min(50, Math.round(payload.count || (payload.action === "multi_shake" ? 3 : 1))));
+      const intensity = Math.max(1, Math.min(10, Math.round(payload.intensity ?? 6)));
+      const intervalMs = Math.max(80, Math.min(5e3, Math.round(payload.intervalMs ?? 280)));
       vm.sensors.lastShakeAt = now;
+      vm.sensors.lastShakeCount = count;
       this.appendLog(
         vm.id,
         "sensor",
         "info",
-        `[${vm.displayId}] T\xEDn hi\u1EC7u c\u1EA3m bi\u1EBFn: ${payload.action === "multi_shake" ? "Multiple Shake (\xD73)" : "Shake"}.`
+        `[${vm.displayId}] T\xEDn hi\u1EC7u c\u1EA3m bi\u1EBFn (Android VM): Shake \xD7${count} \xB7 c\u01B0\u1EDDng \u0111\u1ED9 ${intensity}/10 \xB7 gi\xE3n c\xE1ch ${intervalMs}ms.`
       );
+      const caps = probeHostCapabilities();
+      if (vm.status === "running" && caps.adbAvailable && vm.adbPort) {
+        const adbBin = process.env.ADB_BIN || "adb";
+        const serial = `127.0.0.1:${vm.adbPort}`;
+        const accelMag = (9.8 + intensity * 2.1).toFixed(1);
+        spawn(adbBin, ["-s", serial, "emu", "sensor", "set", "acceleration", `${accelMag}:0:9.8`], {
+          shell: false,
+          stdio: "ignore"
+        });
+      }
     } else if (payload.action === "vibrate") {
+      const durationMs = Math.max(50, Math.min(1e4, Math.round(payload.durationMs ?? 300)));
+      const repeat = Math.max(1, Math.min(20, Math.round(payload.repeat ?? 1)));
       vm.sensors.lastVibrateAt = now;
-      this.appendLog(vm.id, "sensor", "info", `[${vm.displayId}] T\xEDn hi\u1EC7u rung (Vibration).`);
+      vm.sensors.lastVibrateDurationMs = durationMs;
+      this.appendLog(
+        vm.id,
+        "sensor",
+        "info",
+        `[${vm.displayId}] Rung m\xE1y \u1EA3o Android (VM Vibration): ${repeat} l\u1EA7n \xD7 ${durationMs}ms.`
+      );
+      const caps = probeHostCapabilities();
+      if (vm.status === "running" && caps.adbAvailable && vm.adbPort) {
+        const adbBin = process.env.ADB_BIN || "adb";
+        const serial = `127.0.0.1:${vm.adbPort}`;
+        spawn(adbBin, ["-s", serial, "shell", "cmd", "vibrator_manager", "synced", "oneshot", String(durationMs)], {
+          shell: false,
+          stdio: "ignore"
+        });
+      }
     } else if (payload.action === "accelerometer") {
       if (Number.isFinite(payload.x)) vm.sensors.accelX = Number(payload.x.toFixed(2));
       if (Number.isFinite(payload.y)) vm.sensors.accelY = Number(payload.y.toFixed(2));
@@ -2452,26 +2813,161 @@ var ProxyManager = class {
     }
     return vm.network;
   }
-  getProviderStatus() {
-    const apiUrl = process.env.PROXY_PROVIDER_API_URL?.trim();
-    const configured = Boolean(apiUrl);
-    const providerName = configured ? process.env.PROXY_PROVIDER_NAME?.trim() || (() => {
-      try {
-        return new URL(apiUrl).hostname;
-      } catch {
-        return "Configured Provider";
+  getPublicProviderConfig() {
+    const cfg = store.db.proxyProviderConfig;
+    return {
+      mode: cfg.mode,
+      providerName: cfg.providerName || "ProxyScrape",
+      hasApiToken: Boolean(cfg.apiToken && cfg.apiToken.trim()),
+      subAccountId: cfg.subAccountId || "",
+      protocol: cfg.protocol || "all",
+      country: cfg.country || "all",
+      customApiUrl: cfg.customApiUrl || "",
+      enabled: cfg.enabled !== false,
+      lastTestedAt: cfg.lastTestedAt || null,
+      lastTestOk: cfg.lastTestOk ?? null,
+      lastTestMessage: cfg.lastTestMessage || null
+    };
+  }
+  updateProviderConfig(input, actor) {
+    const cfg = store.db.proxyProviderConfig;
+    if (input.mode && ["proxyscrape_free", "proxyscrape_account", "custom_url"].includes(input.mode)) {
+      cfg.mode = input.mode;
+    }
+    if (typeof input.providerName === "string") {
+      cfg.providerName = input.providerName.trim().slice(0, 60) || "ProxyScrape";
+    }
+    if (input.clearApiToken) {
+      cfg.apiToken = null;
+    } else if (typeof input.apiToken === "string" && input.apiToken.trim()) {
+      cfg.apiToken = input.apiToken.trim();
+    }
+    if (typeof input.subAccountId === "string") {
+      cfg.subAccountId = input.subAccountId.trim().replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 64);
+    }
+    if (input.protocol && ["all", "http", "socks5"].includes(input.protocol)) {
+      cfg.protocol = input.protocol;
+    }
+    if (typeof input.country === "string") {
+      const c = input.country.trim().toLowerCase();
+      cfg.country = c === "all" || /^[a-z]{2}$/.test(c) ? c : "all";
+    }
+    if (typeof input.customApiUrl === "string") {
+      cfg.customApiUrl = input.customApiUrl.trim().slice(0, 300);
+    }
+    if (typeof input.enabled === "boolean") {
+      cfg.enabled = input.enabled;
+    }
+    store.recordAuditLog({
+      actorId: actor.id,
+      actorUsername: actor.username,
+      action: "proxy_provider.update",
+      targetType: "proxy_provider",
+      targetId: cfg.mode,
+      detail: `C\u1EADp nh\u1EADt Proxy Provider \u2192 mode=${cfg.mode}, provider=${cfg.providerName}, enabled=${cfg.enabled}, hasToken=${Boolean(cfg.apiToken)}.`
+    });
+    store.saveNow();
+    return this.getPublicProviderConfig();
+  }
+  async testProviderConnection(actor) {
+    const cfg = store.db.proxyProviderConfig;
+    const res = await fetchFromProxyProviderApi({
+      mode: cfg.mode,
+      providerName: cfg.providerName,
+      apiToken: cfg.apiToken,
+      subAccountId: cfg.subAccountId,
+      protocol: cfg.protocol,
+      country: cfg.country,
+      customApiUrl: cfg.customApiUrl,
+      enabled: true
+    });
+    const ok = res.proxies.length > 0 && !res.error;
+    cfg.lastTestedAt = (/* @__PURE__ */ new Date()).toISOString();
+    cfg.lastTestOk = ok;
+    cfg.lastTestMessage = ok ? `K\u1EBFt n\u1ED1i th\xE0nh c\xF4ng t\u1EDBi ${res.providerName || "ProxyScrape"} (tr\u1EA3 v\u1EC1 ${res.proxies.length} proxy).` : res.error || "Kh\xF4ng nh\u1EADn \u0111\u01B0\u1EE3c proxy kh\u1EA3 d\u1EE5ng t\u1EEB API.";
+    store.recordAuditLog({
+      actorId: actor.id,
+      actorUsername: actor.username,
+      action: "proxy_provider.test",
+      targetType: "proxy_provider",
+      targetId: cfg.mode,
+      detail: `Ki\u1EC3m tra k\u1EBFt n\u1ED1i Proxy Provider: ok=${ok}, fetched=${res.proxies.length}.`
+    });
+    store.saveNow();
+    return {
+      ok,
+      config: this.getPublicProviderConfig(),
+      providerName: res.providerName,
+      fetchedCount: res.proxies.length,
+      error: res.error || null
+    };
+  }
+  getAdminNetworkOverview() {
+    const vms = store.db.vms.map((vm) => {
+      const net2 = this.ensureVmNetwork(vm);
+      return {
+        vmId: vm.id,
+        displayId: vm.displayId,
+        name: vm.name,
+        ownerUsername: vm.ownerUsername,
+        status: vm.status,
+        networkStatus: net2.status,
+        currentIp: net2.currentIp ? `${net2.currentIp}${net2.currentPort ? `:${net2.currentPort}` : ""}` : null,
+        protocol: net2.currentProtocol,
+        country: net2.currentCountry,
+        provider: net2.currentProvider,
+        outboundIp: net2.outboundIp,
+        outboundVerified: net2.outboundVerified,
+        latencyMs: net2.latencyMs,
+        lastCheckedAt: net2.lastCheckedAt,
+        lastErrorCode: net2.lastErrorCode,
+        lastErrorDetail: net2.lastErrorDetail,
+        userKeptCurrent: net2.userKeptCurrent
+      };
+    });
+    const errors = store.db.networkHistory.filter((h) => h.verificationResult === "failed" || h.errorCode).slice(0, 100);
+    return {
+      providerConfig: this.getPublicProviderConfig(),
+      providerStatus: this.getProviderStatus(),
+      pool: this.listPublicPool(),
+      vms,
+      history: store.db.networkHistory.slice(0, 150),
+      connectionErrors: errors,
+      summary: {
+        totalVms: vms.length,
+        assignedCount: vms.filter((v) => v.currentIp).length,
+        onlineCount: vms.filter((v) => v.networkStatus === "Online").length,
+        errorCount: vms.filter((v) => ["Error", "Offline", "Timeout"].includes(v.networkStatus)).length,
+        poolCount: store.db.proxyPool.filter((p) => p.enabled).length
       }
-    })() : null;
+    };
+  }
+  getProviderStatus() {
+    const cfg = store.db.proxyProviderConfig;
     const poolCount = store.db.proxyPool.filter((p) => p.enabled).length;
-    const message = configured || poolCount > 0 ? `S\u1EB5n s\xE0ng ki\u1EC3m tra t\u1EEB ${configured ? providerName : "Admin Proxy Pool"}${poolCount > 0 ? ` (${poolCount} proxy trong pool)` : ""}.` : "Ch\u01B0a c\u1EA5u h\xECnh Proxy Provider API (PROXY_PROVIDER_API_URL) v\xE0 Proxy Pool \u0111ang tr\u1ED1ng. Kh\xF4ng c\xF3 IP gi\u1EA3 l\u1EADp.";
+    const hasAccountCreds = Boolean(cfg.apiToken && cfg.subAccountId);
+    const configured = cfg.enabled !== false && (cfg.mode === "proxyscrape_free" || cfg.mode === "proxyscrape_account" && hasAccountCreds || cfg.mode === "custom_url" && Boolean(cfg.customApiUrl?.trim()));
+    const providerName = cfg.mode === "proxyscrape_free" ? "ProxyScrape (Free v4 API)" : cfg.mode === "proxyscrape_account" ? "ProxyScrape (Account v4 API)" : cfg.providerName || "Custom Provider";
+    let message;
+    if (cfg.mode === "proxyscrape_account" && !hasAccountCreds) {
+      message = `Ch\u1EBF \u0111\u1ED9 ProxyScrape Account c\u1EA7n API Token & Sub-Account ID (do Admin c\u1EA5u h\xECnh).${poolCount > 0 ? ` Hi\u1EC7n c\xF3 ${poolCount} proxy trong Pool.` : ""}`;
+    } else if (cfg.enabled === false) {
+      message = poolCount > 0 ? `Provider \u0111ang t\u1EA1m t\u1EAFt \u2014 \u0111ang d\xF9ng ${poolCount} proxy t\u1EEB Pool.` : "Provider \u0111ang t\u1EA1m t\u1EAFt v\xE0 Proxy Pool hi\u1EC7n tr\u1ED1ng.";
+    } else {
+      message = `K\u1EBFt n\u1ED1i ngu\u1ED3n th\u1EF1c t\u1EBF: ${providerName}${poolCount > 0 ? ` + ${poolCount} proxy trong Pool` : ""}. Kh\xF4ng d\xF9ng IP gi\u1EA3 l\u1EADp.`;
+    }
     return {
       configured,
+      mode: cfg.mode,
       providerName,
+      hasApiToken: Boolean(cfg.apiToken && cfg.apiToken.trim()),
       poolCount,
-      outboundCheckConfigured: Boolean(process.env.PROXY_OUTBOUND_CHECK_URL?.trim() || true),
+      outboundCheckConfigured: true,
       checkIntervalMs: this.getCheckIntervalMs(),
       alertCooldownMs: this.getAlertCooldownMs(),
       defaultLatencyThresholdMs: this.getDefaultLatencyThresholdMs(),
+      lastTestedAt: cfg.lastTestedAt || null,
+      lastTestOk: cfg.lastTestOk ?? null,
       message
     };
   }
@@ -2710,7 +3206,9 @@ var ProxyManager = class {
           msgLines,
           "vm",
           {
+            vmId: vm.id,
             vmDisplayId: vm.displayId,
+            actionKind: "proxy_warning",
             actionLabel: "\u0110\u1ED5i IP ngay",
             proxyWarning: warning
           }
@@ -2739,7 +3237,17 @@ var ProxyManager = class {
     if (!vm) throw new Error("Kh\xF4ng t\xECm th\u1EA5y m\xE1y CloudPhone.");
     const net2 = this.ensureVmNetwork(vm);
     const providerStatus = this.getProviderStatus();
-    const apiResult = await fetchFromProxyProviderApi();
+    const cfg = store.db.proxyProviderConfig;
+    const apiResult = await fetchFromProxyProviderApi({
+      mode: cfg.mode,
+      providerName: cfg.providerName,
+      apiToken: cfg.apiToken,
+      subAccountId: cfg.subAccountId,
+      protocol: cfg.protocol,
+      country: cfg.country,
+      customApiUrl: cfg.customApiUrl,
+      enabled: cfg.enabled
+    });
     const combined = /* @__PURE__ */ new Map();
     for (const p of store.db.proxyPool) {
       if (p.enabled) combined.set(`${p.protocol}-${p.ip}-${p.port}`, { ...p });
@@ -3192,6 +3700,667 @@ var ProxyManager = class {
 };
 var proxyManager = new ProxyManager();
 
+// server/qemuInstaller.ts
+import { execFile as execFile2 } from "node:child_process";
+import crypto6 from "node:crypto";
+import fs7 from "node:fs";
+import os2 from "node:os";
+import path6 from "node:path";
+var MAX_SETUP_LOGS = 200;
+var STATE_FILE = path6.join(RUNTIME_DIR, "runtime-state.json");
+var RUNTIME_BIN_DIR = path6.join(RUNTIME_DIR, "bin");
+function isSafeDownloadUrl(rawUrl) {
+  try {
+    const parsed = new URL(rawUrl);
+    if (parsed.protocol !== "https:") return false;
+    return isSafeProviderUrl(rawUrl);
+  } catch {
+    return false;
+  }
+}
+async function computeFileSha256(filePath) {
+  return new Promise((resolve, reject) => {
+    const hash = crypto6.createHash("sha256");
+    const stream = fs7.createReadStream(filePath);
+    stream.on("data", (chunk) => hash.update(chunk));
+    stream.on("end", () => resolve(hash.digest("hex").toLowerCase()));
+    stream.on("error", reject);
+  });
+}
+async function verifySha256IfProvided(filePath, expectedSha256) {
+  const actual = await computeFileSha256(filePath);
+  const expected = expectedSha256?.trim().toLowerCase();
+  if (!expected) return { ok: true, actual };
+  if (!/^[a-f0-9]{64}$/.test(expected)) {
+    return { ok: false, actual, error: "Checksum SHA-256 c\u1EA5u h\xECnh kh\xF4ng \u0111\xFAng \u0111\u1ECBnh d\u1EA1ng (64 k\xFD t\u1EF1 hex)." };
+  }
+  if (actual !== expected) {
+    return {
+      ok: false,
+      actual,
+      error: `Ki\u1EC3m tra checksum SHA-256 th\u1EA5t b\u1EA1i (mong \u0111\u1EE3i ${expected.slice(0, 12)}..., th\u1EF1c t\u1EBF ${actual.slice(0, 12)}...).`
+    };
+  }
+  return { ok: true, actual };
+}
+function runExec(cmd, args, timeoutMs = 15e3) {
+  return new Promise((resolve) => {
+    execFile2(
+      cmd,
+      args,
+      { shell: false, timeout: timeoutMs, maxBuffer: 2 * 1024 * 1024 },
+      (err, stdout, stderr) => {
+        const code = err && typeof err.code === "number" ? err.code : err ? 1 : 0;
+        resolve({
+          ok: !err,
+          stdout: String(stdout || "").trim(),
+          stderr: String(stderr || (err ? err.message : "")).trim(),
+          code
+        });
+      }
+    );
+  });
+}
+async function detectPackageManager() {
+  const platform = os2.platform();
+  if (platform === "darwin") {
+    const res = await runExec("which", ["brew"], 3e3);
+    return {
+      pm: res.ok ? "brew" : null,
+      installCmd: ["brew", "install", "qemu", "android-platform-tools"],
+      displayCmd: "brew install qemu android-platform-tools"
+    };
+  }
+  if (platform === "win32") {
+    return {
+      pm: null,
+      installCmd: [],
+      displayCmd: "winget install SoftwareFreedomConservancy.QEMU Google.PlatformTools"
+    };
+  }
+  const candidates = [
+    {
+      name: "apt-get",
+      args: ["install", "-y", "--no-install-recommends", "qemu-system-x86", "qemu-utils", "adb", "curl", "xz-utils"],
+      display: "sudo apt-get update && sudo apt-get install -y --no-install-recommends qemu-system-x86 qemu-utils adb curl xz-utils"
+    },
+    {
+      name: "dnf",
+      args: ["install", "-y", "qemu-system-x86", "android-tools", "curl"],
+      display: "sudo dnf install -y qemu-system-x86 android-tools curl"
+    },
+    {
+      name: "yum",
+      args: ["install", "-y", "qemu-system-x86", "android-tools", "curl"],
+      display: "sudo yum install -y qemu-system-x86 android-tools curl"
+    },
+    {
+      name: "apk",
+      args: ["add", "--no-cache", "qemu-system-x86_64", "qemu-img", "android-tools", "curl"],
+      display: "sudo apk add --no-cache qemu-system-x86_64 qemu-img android-tools curl"
+    },
+    {
+      name: "pacman",
+      args: ["-S", "--noconfirm", "qemu-full", "android-tools", "curl"],
+      display: "sudo pacman -S --noconfirm qemu-full android-tools curl"
+    }
+  ];
+  for (const c of candidates) {
+    const found = await runExec("which", [c.name], 2500);
+    if (found.ok) {
+      return { pm: c.name, installCmd: [c.name, ...c.args], displayCmd: c.display };
+    }
+  }
+  return {
+    pm: null,
+    installCmd: [],
+    displayCmd: "apt-get update && apt-get install -y qemu-system-x86 qemu-utils adb curl xz-utils"
+  };
+}
+async function detectDiskFreeMb(dirPath) {
+  try {
+    if (!fs7.existsSync(dirPath)) fs7.mkdirSync(dirPath, { recursive: true });
+    if (typeof fs7.statfsSync === "function") {
+      const stat = fs7.statfsSync(dirPath);
+      return Math.floor(Number(stat.bavail) * Number(stat.bsize) / (1024 * 1024));
+    }
+  } catch {
+  }
+  if (os2.platform() !== "win32") {
+    const df = await runExec("df", ["-Pm", dirPath], 3e3);
+    if (df.ok) {
+      const lines = df.stdout.split(/\r?\n/);
+      const cols = lines[1]?.trim().split(/\s+/);
+      const avail = cols ? Number(cols[3]) : NaN;
+      if (Number.isFinite(avail)) return avail;
+    }
+  }
+  return null;
+}
+async function hasInstallPrivileges() {
+  if (typeof process.getuid === "function" && process.getuid() === 0) return true;
+  if (os2.platform() === "darwin") return true;
+  const sudoCheck = await runExec("sudo", ["-n", "true"], 2500);
+  return sudoCheck.ok;
+}
+function ensureRuntimeDirs() {
+  for (const dir of [IMAGES_DIR, RUNTIME_DIR, RUNTIME_BIN_DIR]) {
+    if (!fs7.existsSync(dir)) fs7.mkdirSync(dir, { recursive: true });
+  }
+}
+var QemuInstaller = class {
+  constructor() {
+    this.autoAttemptedThisBoot = false;
+    this.setupPromise = null;
+    this.state = {
+      phase: "Idle",
+      running: false,
+      os: os2.platform(),
+      arch: os2.arch(),
+      packageManager: null,
+      qemuInstalled: false,
+      adbInstalled: false,
+      imageFound: false,
+      imageIntegrityOk: false,
+      kvmAvailable: false,
+      tcgAvailable: false,
+      externalWorkerConfigured: false,
+      diskFreeMb: null,
+      hasPrivileges: false,
+      installStrategy: "unsupported",
+      hostingLimitDetected: false,
+      autoAttempted: false,
+      runtimeDir: RUNTIME_DIR,
+      currentComponent: null,
+      bytesDownloaded: null,
+      totalBytes: null,
+      tcgNotice: null,
+      recommendedCommand: null,
+      lastError: null,
+      startedAt: null,
+      finishedAt: null,
+      logs: []
+    };
+    ensureRuntimeDirs();
+    const saved = this.loadPersistedMeta();
+    if (saved?.lastPhase === "Ready") {
+      this.state.phase = "Ready";
+    }
+    if (saved?.lastError) {
+      this.state.lastError = saved.lastError;
+    }
+  }
+  loadPersistedMeta() {
+    try {
+      if (!fs7.existsSync(STATE_FILE)) return null;
+      return JSON.parse(fs7.readFileSync(STATE_FILE, "utf8"));
+    } catch {
+      return null;
+    }
+  }
+  savePersistedMeta(extra = {}) {
+    try {
+      ensureRuntimeDirs();
+      const prev = this.loadPersistedMeta() || {};
+      const next = {
+        ...prev,
+        autoAttempted: this.state.autoAttempted,
+        lastPhase: this.state.phase,
+        lastError: this.state.lastError,
+        ...extra
+      };
+      const tmp = `${STATE_FILE}.${process.pid}.tmp`;
+      fs7.writeFileSync(tmp, JSON.stringify(next, null, 2), "utf8");
+      fs7.renameSync(tmp, STATE_FILE);
+    } catch {
+    }
+  }
+  pushLog(level, message) {
+    this.state.logs.push({
+      timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+      level,
+      message
+    });
+    if (this.state.logs.length > MAX_SETUP_LOGS) {
+      this.state.logs = this.state.logs.slice(this.state.logs.length - MAX_SETUP_LOGS);
+    }
+  }
+  setPhase(phase, component = null) {
+    this.state.phase = phase;
+    this.state.currentComponent = component;
+    if (phase !== "Downloading QEMU" && phase !== "Downloading Android 15 Image") {
+      this.state.bytesDownloaded = null;
+      this.state.totalBytes = null;
+    }
+    this.pushLog("info", `Phase \u2192 ${phase}${component ? ` (${component})` : ""}`);
+  }
+  resolveStrategy(opts) {
+    if (opts.externalWorker) return "external-worker";
+    if (opts.qemuInstalled && opts.imageFound) return "already-installed";
+    if (opts.pm && opts.hasPrivileges) return "system-package-manager";
+    if (opts.qemuBinaryUrl && isSafeDownloadUrl(opts.qemuBinaryUrl)) return "user-space-binary";
+    if (opts.qemuInstalled) return "already-installed";
+    return "unsupported";
+  }
+  async inspect() {
+    if (this.state.running) {
+      return { ...this.state, logs: [...this.state.logs] };
+    }
+    const caps = probeHostCapabilities();
+    const pmInfo = await detectPackageManager();
+    const diskFreeMb = await detectDiskFreeMb(IMAGES_DIR);
+    const privs = await hasInstallPrivileges();
+    const qemuInstalled = caps.qemuX86Available || caps.qemuArmAvailable;
+    const imageFound = caps.androidImagesFound.length > 0;
+    const imageIntegrityOk = imageFound ? isLikelyValidDiskImageFile(caps.androidImagesFound[0]) : false;
+    this.state.os = caps.platform;
+    this.state.arch = caps.arch;
+    this.state.packageManager = pmInfo.pm;
+    this.state.qemuInstalled = qemuInstalled;
+    this.state.adbInstalled = caps.adbAvailable;
+    this.state.imageFound = imageFound;
+    this.state.imageIntegrityOk = imageIntegrityOk;
+    this.state.kvmAvailable = caps.kvmAvailable;
+    this.state.tcgAvailable = caps.tcgAvailable;
+    this.state.externalWorkerConfigured = caps.externalWorkerConfigured;
+    this.state.diskFreeMb = diskFreeMb;
+    this.state.hasPrivileges = privs;
+    this.state.runtimeDir = RUNTIME_DIR;
+    this.state.recommendedCommand = pmInfo.displayCmd;
+    this.state.installStrategy = this.resolveStrategy({
+      externalWorker: caps.externalWorkerConfigured,
+      qemuInstalled,
+      imageFound: imageIntegrityOk,
+      hasPrivileges: privs,
+      pm: pmInfo.pm,
+      qemuBinaryUrl: process.env.QEMU_BINARY_URL?.trim()
+    });
+    this.state.tcgNotice = caps.tcgAvailable && !caps.kvmAvailable ? "Kh\xF4ng c\xF3 /dev/kvm \u2014 CloudPhone s\u1EBD ch\u1EA1y b\u1EB1ng m\xF4 ph\u1ECFng ph\u1EA7n m\u1EC1m QEMU TCG (NO KVM). Hi\u1EC7u n\u0103ng c\xF3 th\u1EC3 ch\u1EADm h\u01A1n t\u0103ng t\u1ED1c ph\u1EA7n c\u1EE9ng nh\u01B0ng v\u1EABn ho\u1EA1t \u0111\u1ED9ng \u0111\u1ED9c l\u1EADp kh\xF4ng c\u1EA7n KVM." : !caps.kvmAvailable ? "M\xF4i tr\u01B0\u1EDDng kh\xF4ng y\xEAu c\u1EA7u /dev/kvm. Khi QEMU s\u1EB5n s\xE0ng, h\u1EC7 th\u1ED1ng s\u1EBD \u01B0u ti\xEAn ch\u1EBF \u0111\u1ED9 TCG (NO KVM)." : null;
+    if (caps.externalWorkerConfigured || qemuInstalled && imageIntegrityOk && caps.dataDirWritable) {
+      this.state.phase = "Ready";
+      this.state.hostingLimitDetected = false;
+      this.state.lastError = null;
+    } else if (this.state.phase === "Ready") {
+      this.state.phase = "Idle";
+    }
+    return { ...this.state, logs: [...this.state.logs] };
+  }
+  getState() {
+    return { ...this.state, logs: [...this.state.logs] };
+  }
+  /**
+   * Automatically kicks off ONE server-side runtime preparation if missing.
+   * Safe against F5 reloads, logins, and concurrent multi-user requests via in-process lock.
+   */
+  async ensureRuntimeStarted(trigger) {
+    const inspected = await this.inspect();
+    if (inspected.phase === "Ready" || inspected.running) {
+      return inspected;
+    }
+    if (this.autoAttemptedThisBoot) {
+      return inspected;
+    }
+    this.autoAttemptedThisBoot = true;
+    this.state.autoAttempted = true;
+    this.pushLog("info", `T\u1EF1 \u0111\u1ED9ng kh\u1EDFi t\u1EA1o ki\u1EC3m tra runtime (ngu\u1ED3n: ${trigger}).`);
+    return this.startSetup();
+  }
+  /**
+   * Starts the setup pipeline with strict single-flight locking.
+   * Admins can explicitly retry after resolving host permissions or configuring URLs.
+   */
+  startSetup() {
+    if (this.state.running || this.setupPromise) {
+      return this.getState();
+    }
+    this.state.running = true;
+    this.state.autoAttempted = true;
+    this.state.lastError = null;
+    this.state.hostingLimitDetected = false;
+    this.state.bytesDownloaded = null;
+    this.state.totalBytes = null;
+    this.state.startedAt = (/* @__PURE__ */ new Date()).toISOString();
+    this.state.finishedAt = null;
+    this.state.logs = [];
+    this.setupPromise = this.runSetupPipeline().finally(() => {
+      this.state.running = false;
+      this.state.finishedAt = (/* @__PURE__ */ new Date()).toISOString();
+      this.setupPromise = null;
+      this.savePersistedMeta();
+    });
+    return this.getState();
+  }
+  /**
+   * Real streaming HTTPS download with HTTP Range resume support and real byte counts.
+   * Never produces fake percentages when Content-Length is omitted.
+   */
+  async downloadFileWithProgress(url, destPath, componentLabel, expectedSha256) {
+    if (!isSafeDownloadUrl(url)) {
+      return {
+        ok: false,
+        error: `URL t\u1EA3i ${componentLabel} ph\u1EA3i d\xF9ng HTTPS v\xE0 tr\u1ECF t\u1EDBi m\xE1y ch\u1EE7 c\xF4ng khai h\u1EE3p l\u1EC7.`
+      };
+    }
+    const partPath = `${destPath}.part`;
+    ensureRuntimeDirs();
+    let existingBytes = 0;
+    try {
+      if (fs7.existsSync(partPath)) {
+        existingBytes = fs7.statSync(partPath).size;
+      }
+    } catch {
+      existingBytes = 0;
+    }
+    const headers = {
+      "User-Agent": "MoonStudio-CloudPhone/2.0"
+    };
+    if (existingBytes > 0) {
+      headers.Range = `bytes=${existingBytes}-`;
+      this.pushLog("info", `Ti\u1EBFp t\u1EE5c t\u1EA3i ${componentLabel} t\u1EEB ${existingBytes} bytes.`);
+    }
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10 * 60 * 1e3);
+    try {
+      const resp = await fetch(url, { method: "GET", headers, redirect: "follow", signal: controller.signal });
+      if (resp.status === 416) {
+        this.pushLog("info", `${componentLabel} \u0111\xE3 t\u1EA3i \u0111\u1EE7 trong t\u1EC7p t\u1EA1m.`);
+      } else if (!resp.ok) {
+        return {
+          ok: false,
+          error: `T\u1EA3i ${componentLabel} th\u1EA5t b\u1EA1i (HTTP ${resp.status}).`
+        };
+      } else {
+        const isResumed = resp.status === 206 && existingBytes > 0;
+        const startOffset = isResumed ? existingBytes : 0;
+        const contentLenHeader = resp.headers.get("content-length");
+        const contentRangeHeader = resp.headers.get("content-range");
+        let totalBytes = null;
+        if (contentRangeHeader) {
+          const m = /\/(\d+)$/.exec(contentRangeHeader);
+          if (m) totalBytes = Number(m[1]);
+        } else if (contentLenHeader && Number.isFinite(Number(contentLenHeader))) {
+          totalBytes = startOffset + Number(contentLenHeader);
+        }
+        this.state.currentComponent = componentLabel;
+        this.state.bytesDownloaded = startOffset;
+        this.state.totalBytes = totalBytes;
+        const outStream = fs7.createWriteStream(partPath, { flags: isResumed ? "a" : "w" });
+        const reader = resp.body?.getReader();
+        if (!reader) {
+          outStream.close();
+          return { ok: false, error: `M\xE1y ch\u1EE7 ngu\u1ED3n kh\xF4ng tr\u1EA3 d\u1EEF li\u1EC7u stream cho ${componentLabel}.` };
+        }
+        let downloaded = startOffset;
+        let lastLogBytes = downloaded;
+        try {
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            if (value) {
+              outStream.write(value);
+              downloaded += value.byteLength;
+              this.state.bytesDownloaded = downloaded;
+              if (downloaded - lastLogBytes >= 10 * 1024 * 1024) {
+                lastLogBytes = downloaded;
+                const dlMb = (downloaded / (1024 * 1024)).toFixed(1);
+                const totalMb = totalBytes ? ` / ${(totalBytes / (1024 * 1024)).toFixed(1)} MB` : "";
+                this.pushLog("info", `\u0110ang t\u1EA3i ${componentLabel}: ${dlMb} MB${totalMb}`);
+              }
+            }
+          }
+        } finally {
+          await new Promise((res, rej) => outStream.end((e) => e ? rej(e) : res()));
+        }
+      }
+      const verify = await verifySha256IfProvided(partPath, expectedSha256);
+      if (!verify.ok) {
+        fs7.rmSync(partPath, { force: true });
+        return { ok: false, error: verify.error };
+      }
+      fs7.renameSync(partPath, destPath);
+      this.pushLog("info", `Ho\xE0n t\u1EA5t t\u1EA3i & x\xE1c minh ${componentLabel} (SHA-256: ${verify.actual.slice(0, 12)}...).`);
+      return { ok: true, sha256: verify.actual };
+    } catch (err) {
+      return {
+        ok: false,
+        error: `L\u1ED7i m\u1EA1ng khi t\u1EA3i ${componentLabel}: ${err instanceof Error ? err.message : "kh\xF4ng r\xF5"}`
+      };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  async runSetupPipeline() {
+    try {
+      ensureRuntimeDirs();
+      this.setPhase("Checking Environment", "Ki\u1EC3m tra h\u1EC7 \u0111i\u1EC1u h\xE0nh & runtime");
+      const caps = probeHostCapabilities();
+      const pmInfo = await detectPackageManager();
+      const diskFreeMb = await detectDiskFreeMb(IMAGES_DIR);
+      const privs = await hasInstallPrivileges();
+      const qemuBinaryUrl = process.env.QEMU_BINARY_URL?.trim();
+      const imageUrl = (process.env.ANDROID_IMAGE_URL || process.env.AOSP_ANDROID15_IMAGE_URL || "").trim();
+      this.state.os = caps.platform;
+      this.state.arch = caps.arch;
+      this.state.packageManager = pmInfo.pm;
+      this.state.qemuInstalled = caps.qemuX86Available || caps.qemuArmAvailable;
+      this.state.adbInstalled = caps.adbAvailable;
+      this.state.imageFound = caps.androidImagesFound.length > 0;
+      this.state.imageIntegrityOk = this.state.imageFound ? isLikelyValidDiskImageFile(caps.androidImagesFound[0]) : false;
+      this.state.kvmAvailable = caps.kvmAvailable;
+      this.state.tcgAvailable = caps.tcgAvailable;
+      this.state.externalWorkerConfigured = caps.externalWorkerConfigured;
+      this.state.diskFreeMb = diskFreeMb;
+      this.state.hasPrivileges = privs;
+      this.state.runtimeDir = RUNTIME_DIR;
+      this.state.recommendedCommand = pmInfo.displayCmd;
+      this.state.installStrategy = this.resolveStrategy({
+        externalWorker: caps.externalWorkerConfigured,
+        qemuInstalled: this.state.qemuInstalled,
+        imageFound: this.state.imageIntegrityOk,
+        hasPrivileges: privs,
+        pm: pmInfo.pm,
+        qemuBinaryUrl
+      });
+      this.pushLog("info", `H\u1EC7 \u0111i\u1EC1u h\xE0nh: ${caps.platform} (${caps.arch}) \xB7 Data writable: ${caps.dataDirWritable}`);
+      this.pushLog("info", `Package manager: ${pmInfo.pm || "kh\xF4ng t\xECm th\u1EA5y"} \xB7 Quy\u1EC1n c\xE0i h\u1EC7 th\u1ED1ng: ${privs ? "C\xF3" : "Kh\xF4ng"}`);
+      this.pushLog("info", `Dung l\u01B0\u1EE3ng tr\u1ED1ng: ${diskFreeMb !== null ? `${diskFreeMb} MB` : "kh\xF4ng x\xE1c \u0111\u1ECBnh"} \xB7 Runtime dir: ${RUNTIME_DIR}`);
+      this.pushLog("info", `QEMU: ${this.state.qemuInstalled ? "OK" : "MISSING"} \xB7 ADB: ${caps.adbAvailable ? "OK" : "MISSING"} \xB7 KVM: ${caps.kvmAvailable ? "c\xF3" : "kh\xF4ng (\u01B0u ti\xEAn TCG/NO KVM)"}`);
+      this.pushLog("info", `Android 15 Image h\u1EE3p l\u1EC7: ${caps.androidImagesFound.length} t\u1EC7p`);
+      if (caps.externalWorkerConfigured) {
+        this.pushLog("info", "Ph\xE1t hi\u1EC7n VM_WORKER_URL \u2014 d\xF9ng ki\u1EBFn tr\xFAc VM Worker t\xE1ch bi\u1EC7t.");
+        this.setPhase("Ready", "External VM Worker");
+        this.savePersistedMeta({ lastVerifiedAt: (/* @__PURE__ */ new Date()).toISOString() });
+        return;
+      }
+      if (!caps.dataDirWritable) {
+        this.state.hostingLimitDetected = true;
+        this.state.lastError = `Th\u01B0 m\u1EE5c l\u01B0u tr\u1EEF "${IMAGES_DIR}" kh\xF4ng c\xF3 quy\u1EC1n ghi tr\xEAn m\xE1y ch\u1EE7 hi\u1EC7n t\u1EA1i.`;
+        this.pushLog("error", this.state.lastError);
+        this.setPhase("Installation Failed");
+        return;
+      }
+      if (diskFreeMb !== null && diskFreeMb < 2048 && (!this.state.qemuInstalled || !this.state.imageIntegrityOk)) {
+        this.state.hostingLimitDetected = true;
+        this.state.lastError = `Kh\xF4ng \u0111\u1EE7 dung l\u01B0\u1EE3ng tr\u1ED1ng (${diskFreeMb} MB). C\u1EA7n t\u1ED1i thi\u1EC3u 2048 MB \u0111\u1EC3 t\u1EA3i v\xE0 ch\u1EA1y Android 15 Image.`;
+        this.pushLog("error", this.state.lastError);
+        this.setPhase("Installation Failed");
+        return;
+      }
+      if (!this.state.qemuInstalled || !this.state.adbInstalled) {
+        if (pmInfo.pm && privs) {
+          this.setPhase("Installing QEMU", pmInfo.pm);
+          const useSudo = typeof process.getuid === "function" && process.getuid() !== 0 && os2.platform() !== "darwin";
+          if (pmInfo.pm === "apt-get") {
+            const updateCmd = useSudo ? "sudo" : "apt-get";
+            const updateArgs = useSudo ? ["-n", "apt-get", "update"] : ["update"];
+            this.pushLog("info", `Ch\u1EA1y: ${updateCmd} ${updateArgs.join(" ")}`);
+            const upd = await runExec(updateCmd, updateArgs, 12e4);
+            if (!upd.ok) {
+              this.state.lastError = `C\u1EADp nh\u1EADt danh s\xE1ch g\xF3i th\u1EA5t b\u1EA1i: ${upd.stderr || upd.stdout || `exit=${upd.code}`}`;
+              this.pushLog("error", this.state.lastError);
+              this.setPhase("Installation Failed");
+              return;
+            }
+          }
+          const bin = useSudo ? "sudo" : pmInfo.installCmd[0];
+          const args = useSudo ? ["-n", ...pmInfo.installCmd] : pmInfo.installCmd.slice(1);
+          this.pushLog("info", `Ch\u1EA1y: ${bin} ${args.join(" ")}`);
+          const inst = await runExec(bin, args, 24e4);
+          if (!inst.ok) {
+            this.state.lastError = `C\xE0i \u0111\u1EB7t QEMU/ADB th\u1EA5t b\u1EA1i: ${inst.stderr || inst.stdout || `exit=${inst.code}`}`;
+            this.pushLog("error", this.state.lastError);
+            this.setPhase("Installation Failed");
+            return;
+          }
+          this.pushLog("info", "\u0110\xE3 c\xE0i \u0111\u1EB7t QEMU/ADB qua tr\xECnh qu\u1EA3n l\xFD g\xF3i h\u1EC7 th\u1ED1ng.");
+        } else if (!this.state.qemuInstalled && qemuBinaryUrl) {
+          this.setPhase("Downloading QEMU", "QEMU user-space binary");
+          const archiveExt = qemuBinaryUrl.endsWith(".zip") ? ".zip" : qemuBinaryUrl.endsWith(".tar.xz") ? ".tar.xz" : qemuBinaryUrl.endsWith(".tar.gz") || qemuBinaryUrl.endsWith(".tgz") ? ".tar.gz" : ".bin";
+          const destArchive = path6.join(RUNTIME_DIR, `qemu-package${archiveExt}`);
+          const dl = await this.downloadFileWithProgress(
+            qemuBinaryUrl,
+            destArchive,
+            "QEMU Runtime",
+            process.env.QEMU_BINARY_SHA256
+          );
+          if (!dl.ok) {
+            this.state.lastError = dl.error || "T\u1EA3i g\xF3i QEMU user-space th\u1EA5t b\u1EA1i.";
+            this.pushLog("error", this.state.lastError);
+            this.setPhase("Installation Failed");
+            return;
+          }
+          this.setPhase("Installing QEMU", "Gi\u1EA3i n\xE9n & c\u1EA5u h\xECnh quy\u1EC1n th\u1EF1c thi");
+          if (archiveExt === ".zip") {
+            const ex = await runExec("unzip", ["-o", destArchive, "-d", RUNTIME_BIN_DIR], 12e4);
+            if (!ex.ok) {
+              this.state.lastError = `Gi\u1EA3i n\xE9n g\xF3i QEMU th\u1EA5t b\u1EA1i: ${ex.stderr}`;
+              this.pushLog("error", this.state.lastError);
+              this.setPhase("Installation Failed");
+              return;
+            }
+          } else if (archiveExt === ".tar.gz" || archiveExt === ".tar.xz") {
+            const flag = archiveExt === ".tar.xz" ? "-xJf" : "-xzf";
+            const ex = await runExec("tar", [flag, destArchive, "-C", RUNTIME_BIN_DIR], 12e4);
+            if (!ex.ok) {
+              this.state.lastError = `Gi\u1EA3i n\xE9n tarball QEMU th\u1EA5t b\u1EA1i: ${ex.stderr}`;
+              this.pushLog("error", this.state.lastError);
+              this.setPhase("Installation Failed");
+              return;
+            }
+          } else {
+            const targetBin = path6.join(RUNTIME_BIN_DIR, "qemu-system-x86_64");
+            fs7.renameSync(destArchive, targetBin);
+            fs7.chmodSync(targetBin, 493);
+          }
+          for (const entry of fs7.readdirSync(RUNTIME_BIN_DIR)) {
+            if (/qemu|adb/i.test(entry)) {
+              try {
+                fs7.chmodSync(path6.join(RUNTIME_BIN_DIR, entry), 493);
+              } catch {
+              }
+            }
+          }
+          this.savePersistedMeta({ qemuSha256: dl.sha256 || null });
+          this.pushLog("info", `\u0110\xE3 c\xE0i \u0111\u1EB7t QEMU user-space v\xE0o ${RUNTIME_BIN_DIR}.`);
+        } else if (!this.state.qemuInstalled) {
+          this.state.hostingLimitDetected = true;
+          this.state.lastError = `M\xF4i tr\u01B0\u1EDDng hosting hi\u1EC7n t\u1EA1i kh\xF4ng c\xF3 quy\u1EC1n root/sudo \u0111\u1EC3 t\u1EF1 c\xE0i g\xF3i h\u1EC7 th\u1ED1ng v\xE0 ch\u01B0a c\u1EA5u h\xECnh QEMU_BINARY_URL (ho\u1EB7c VM_WORKER_URL). \u0110\u1EC3 ch\u1EA1y m\xE1y \u1EA3o Android 15 th\u1EADt, h\xE3y tri\u1EC3n khai b\u1EB1ng Dockerfile (\u0111\xE3 t\xEDch h\u1EE3p s\u1EB5n QEMU TCG), c\xE0i QEMU tr\xEAn VPS theo l\u1EC7nh g\u1EE3i \xFD, ho\u1EB7c c\u1EA5u h\xECnh VM_WORKER_URL tr\u1ECF t\u1EDBi m\xE1y ch\u1EE7 worker.`;
+          this.pushLog("error", this.state.lastError);
+          this.setPhase("Installation Failed");
+          return;
+        }
+      } else {
+        this.pushLog("info", "QEMU v\xE0 ADB \u0111\xE3 t\u1ED3n t\u1EA1i, b\u1ECF qua b\u01B0\u1EDBc t\u1EA3i/c\xE0i.");
+      }
+      const postQemuCaps = probeHostCapabilities();
+      const validImages = postQemuCaps.androidImagesFound.filter(isLikelyValidDiskImageFile);
+      if (validImages.length > 0) {
+        this.state.imageFound = true;
+        this.state.imageIntegrityOk = true;
+        this.pushLog("info", `\u0110\xE3 ph\xE1t hi\u1EC7n Android 15 Image h\u1EE3p l\u1EC7 (kh\xF4ng t\u1EA3i l\u1EA1i): ${path6.basename(validImages[0])}`);
+      } else if (imageUrl) {
+        this.setPhase("Downloading Android 15 Image", "android-15-aosp.img");
+        const targetFile = path6.join(IMAGES_DIR, "android-15-aosp.img");
+        const dl = await this.downloadFileWithProgress(
+          imageUrl,
+          targetFile,
+          "Android 15 AOSP Image",
+          process.env.ANDROID_IMAGE_SHA256
+        );
+        if (!dl.ok) {
+          this.state.lastError = dl.error || "T\u1EA3i Android 15 Image th\u1EA5t b\u1EA1i.";
+          this.pushLog("error", this.state.lastError);
+          this.setPhase("Installation Failed");
+          return;
+        }
+        if (!isLikelyValidDiskImageFile(targetFile)) {
+          fs7.rmSync(targetFile, { force: true });
+          this.state.lastError = "T\u1EC7p Android 15 Image v\u1EEBa t\u1EA3i kh\xF4ng h\u1EE3p l\u1EC7 ho\u1EB7c b\u1ECB h\u1ECFng.";
+          this.pushLog("error", this.state.lastError);
+          this.setPhase("Installation Failed");
+          return;
+        }
+        this.state.imageFound = true;
+        this.state.imageIntegrityOk = true;
+        this.savePersistedMeta({ imageSha256: dl.sha256 || null });
+      } else {
+        this.state.lastError = `Ch\u01B0a c\xF3 t\u1EC7p Android 15 AOSP Image h\u1EE3p l\u1EC7 (.img/.qcow2) trong "${IMAGES_DIR}". C\u1EA5u h\xECnh ANDROID_IMAGE_URL (HTTPS) ho\u1EB7c ch\xE9p image v\xE0o th\u01B0 m\u1EE5c l\u01B0u tr\u1EEF l\xE2u d\xE0i n\xE0y.`;
+        this.pushLog("warn", this.state.lastError);
+        this.setPhase("Installation Failed");
+        return;
+      }
+      this.setPhase("Configuring Runtime", "qemu-runtime.json");
+      const cfgPath = path6.join(RUNTIME_DIR, "qemu-runtime.json");
+      const runtimeCfg = {
+        updatedAt: (/* @__PURE__ */ new Date()).toISOString(),
+        accelPriority: ["tcg", "kvm"],
+        defaultMachine: "q35",
+        deviceProfile: "Google Pixel-style (1080x2400 @ 420dpi)",
+        imagesDir: IMAGES_DIR,
+        runtimeBinDir: RUNTIME_BIN_DIR
+      };
+      fs7.writeFileSync(cfgPath, JSON.stringify(runtimeCfg, null, 2), "utf8");
+      this.pushLog("info", `\u0110\xE3 l\u01B0u c\u1EA5u h\xECnh runtime t\u1EA1i ${cfgPath} (\u01B0u ti\xEAn TCG / NO KVM).`);
+      this.setPhase("Verifying QEMU", "Ki\u1EC3m tra binary & image th\u1EF1c t\u1EBF");
+      const verified = probeHostCapabilities();
+      this.state.qemuInstalled = verified.qemuX86Available || verified.qemuArmAvailable;
+      this.state.adbInstalled = verified.adbAvailable;
+      this.state.imageFound = verified.androidImagesFound.length > 0;
+      this.state.imageIntegrityOk = this.state.imageFound ? isLikelyValidDiskImageFile(verified.androidImagesFound[0]) : false;
+      this.state.kvmAvailable = verified.kvmAvailable;
+      this.state.tcgAvailable = verified.tcgAvailable;
+      if (this.state.qemuInstalled) {
+        const binToCheck = resolveRuntimeBinary(
+          verified.qemuX86Available ? process.env.QEMU_BIN_X86_64 || "qemu-system-x86_64" : process.env.QEMU_BIN_ARM64 || "qemu-system-aarch64"
+        );
+        const ver = await runExec(binToCheck, ["--version"], 4e3);
+        if (!ver.ok) {
+          this.state.lastError = `Binary QEMU kh\xF4ng th\u1EF1c thi \u0111\u01B0\u1EE3c (${binToCheck}): ${ver.stderr || `exit=${ver.code}`}`;
+          this.pushLog("error", this.state.lastError);
+          this.setPhase("Installation Failed");
+          return;
+        }
+        this.pushLog("info", `X\xE1c minh th\u1EF1c thi QEMU th\xE0nh c\xF4ng: ${ver.stdout.split("\n")[0]}`);
+      }
+      if (this.state.qemuInstalled && this.state.imageIntegrityOk) {
+        this.state.tcgNotice = !verified.kvmAvailable ? "Kh\xF4ng c\xF3 /dev/kvm \u2014 CloudPhone s\u1EBD ch\u1EA1y b\u1EB1ng m\xF4 ph\u1ECFng ph\u1EA7n m\u1EC1m QEMU TCG (NO KVM). Hi\u1EC7u n\u0103ng c\xF3 th\u1EC3 ch\u1EADm h\u01A1n t\u0103ng t\u1ED1c ph\u1EA7n c\u1EE9ng." : null;
+        this.pushLog("info", 'T\u1EA5t c\u1EA3 th\xE0nh ph\u1EA7n \u0111\xE3 s\u1EB5n s\xE0ng. Ng\u01B0\u1EDDi d\xF9ng c\xF3 th\u1EC3 nh\u1EA5n "Start CloudPhone".');
+        this.setPhase("Ready", "Runtime s\u1EB5n s\xE0ng");
+        this.savePersistedMeta({ lastVerifiedAt: (/* @__PURE__ */ new Date()).toISOString(), lastError: null });
+      } else {
+        this.state.lastError = "X\xE1c minh th\u1EA5t b\u1EA1i: thi\u1EBFu QEMU binary th\u1EF1c thi ho\u1EB7c Android 15 Image h\u1EE3p l\u1EC7.";
+        this.pushLog("error", this.state.lastError);
+        this.setPhase("Installation Failed");
+      }
+    } catch (err) {
+      this.state.lastError = err instanceof Error ? err.message : "L\u1ED7i kh\xF4ng x\xE1c \u0111\u1ECBnh khi thi\u1EBFt l\u1EADp QEMU.";
+      this.pushLog("error", this.state.lastError);
+      this.setPhase("Installation Failed");
+    }
+  }
+};
+var qemuInstaller = new QemuInstaller();
+
 // server/wsServer.ts
 import { WebSocket, WebSocketServer } from "ws";
 function parseCookieHeader(header) {
@@ -3335,9 +4504,9 @@ var realtimeHub = new RealtimeHub();
 // server.ts
 var PORT = Number(process.env.PORT || 3e3);
 var isProd = process.env.NODE_ENV === "production";
-var UPLOAD_TMP = path6.join(DATA_DIR, "tmp_uploads");
-if (!fs7.existsSync(UPLOAD_TMP)) {
-  fs7.mkdirSync(UPLOAD_TMP, { recursive: true });
+var UPLOAD_TMP = path7.join(DATA_DIR, "tmp_uploads");
+if (!fs8.existsSync(UPLOAD_TMP)) {
+  fs8.mkdirSync(UPLOAD_TMP, { recursive: true });
 }
 var upload = multer({
   dest: UPLOAD_TMP,
@@ -3402,7 +4571,7 @@ function buildApkInstallJob(vmId, fileName, absFilePath, relativeDir) {
     completedAt = now;
   }
   const job = {
-    id: `apk_${crypto6.randomUUID().slice(0, 10)}`,
+    id: `apk_${crypto7.randomUUID().slice(0, 10)}`,
     vmId,
     fileName,
     androidPath,
@@ -3471,6 +4640,22 @@ async function bootstrapServer() {
   });
   app.get("/api/system/capabilities", (_req, res) => {
     res.json(probeHostCapabilities());
+  });
+  app.get("/api/system/qemu-setup", requireAuth, async (_req, res) => {
+    const state = await qemuInstaller.ensureRuntimeStarted("user_visit");
+    res.json({ setup: state });
+  });
+  app.post("/api/system/qemu-setup/start", requireAdmin, (req, res) => {
+    const state = qemuInstaller.startSetup();
+    store.recordAuditLog({
+      actorId: req.user.id,
+      actorUsername: req.user.username,
+      action: "qemu_setup.start",
+      targetType: "system",
+      targetId: "qemu-environment",
+      detail: "Kh\u1EDFi ch\u1EA1y ki\u1EC3m tra v\xE0 thi\u1EBFt l\u1EADp t\u1EF1 \u0111\u1ED9ng m\xF4i tr\u01B0\u1EDDng QEMU."
+    });
+    res.json({ setup: state });
   });
   app.get("/api/auth/me", (req, res) => {
     const token = extractTokenFromRequest(req);
@@ -3545,7 +4730,7 @@ async function bootstrapServer() {
       const now = /* @__PURE__ */ new Date();
       const guestExpiresAt = rawEmail ? null : new Date(now.getTime() + GUEST_RETENTION_MS).toISOString();
       const newUser = {
-        id: `usr_${crypto6.randomUUID().slice(0, 12)}`,
+        id: `usr_${crypto7.randomUUID().slice(0, 12)}`,
         email: rawEmail,
         emailNormalized: normalizedEmail,
         emailVerified: false,
@@ -3557,6 +4742,9 @@ async function bootstrapServer() {
         passwordHash: hashPassword(password || ""),
         role: "user",
         suspended: false,
+        suspendedUntil: null,
+        suspensionReason: null,
+        welcomeNotificationSent: false,
         vmQuota: 3,
         maxCpuPerVm: 4,
         maxRamMbPerVm: 4096,
@@ -3569,6 +4757,26 @@ async function bootstrapServer() {
       store.db.users.push(newUser);
       const { token } = createSession(newUser.id, String(req.headers["user-agent"] || ""));
       setSessionCookie(req, res, token);
+      if (!newUser.welcomeNotificationSent) {
+        newUser.welcomeNotificationSent = true;
+        store.pushNotification(
+          newUser.id,
+          "account",
+          "Moon Studio \u2014 Welcome!",
+          [
+            "Ch\xE0o m\u1EEBng b\u1EA1n \u0111\u1EBFn v\u1EDBi Moon Studio CloudPhone!",
+            "",
+            "C\u1EA3m \u01A1n b\u1EA1n \u0111\xE3 l\u1EF1a ch\u1ECDn d\u1ECBch v\u1EE5 c\u1EE7a ch\xFAng t\xF4i.",
+            "T\xE0i kho\u1EA3n c\u1EE7a b\u1EA1n \u0111\xE3 \u0111\u01B0\u1EE3c t\u1EA1o th\xE0nh c\xF4ng. B\u1EA1n hi\u1EC7n c\xF3 th\u1EC3 b\u1EAFt \u0111\u1EA7u t\u1EA1o v\xE0 qu\u1EA3n l\xFD CloudPhone Android c\u1EE7a m\xECnh.",
+            "",
+            "Ch\xFAc b\u1EA1n c\xF3 nh\u1EEFng tr\u1EA3i nghi\u1EC7m tuy\u1EC7t v\u1EDDi c\xF9ng Moon Studio!",
+            "",
+            "\u2014 Moon Studio Team"
+          ].join("\n"),
+          "dashboard",
+          { actionKind: "none" }
+        );
+      }
       if (!rawEmail) {
         notifyUser(
           newUser.id,
@@ -3610,8 +4818,14 @@ async function bootstrapServer() {
         res.status(401).json({ error: "Th\xF4ng tin \u0111\u0103ng nh\u1EADp ho\u1EB7c m\u1EADt kh\u1EA9u kh\xF4ng ch\xEDnh x\xE1c." });
         return;
       }
-      if (user.suspended) {
-        res.status(403).json({ error: "T\xE0i kho\u1EA3n n\xE0y \u0111\xE3 b\u1ECB t\u1EA1m kh\xF3a b\u1EDFi qu\u1EA3n tr\u1ECB vi\xEAn." });
+      if (isSuspensionActive(user)) {
+        res.status(403).json({
+          error: "T\xE0i kho\u1EA3n n\xE0y \u0111\xE3 b\u1ECB t\u1EA1m kh\xF3a b\u1EDFi qu\u1EA3n tr\u1ECB vi\xEAn.",
+          suspended: true,
+          suspendedUntil: user.suspendedUntil || null,
+          suspensionReason: user.suspensionReason || null,
+          username: user.username
+        });
         return;
       }
       const { token } = createSession(user.id, String(req.headers["user-agent"] || ""));
@@ -3683,7 +4897,7 @@ async function bootstrapServer() {
           finalUsername = `${targetUser}_admin`.slice(0, 20);
         }
         adminUser = {
-          id: `usr_admin_${crypto6.randomUUID().slice(0, 8)}`,
+          id: `usr_admin_${crypto7.randomUUID().slice(0, 8)}`,
           email: PRIMARY_ADMIN_EMAIL,
           emailNormalized: PRIMARY_ADMIN_EMAIL,
           emailVerified: true,
@@ -3931,7 +5145,7 @@ async function bootstrapServer() {
     const { deviceLabel, platform, endpoint, pushPermission, subscribed } = req.body;
     const now = (/* @__PURE__ */ new Date()).toISOString();
     const record = {
-      id: `dev_${crypto6.randomUUID().slice(0, 10)}`,
+      id: `dev_${crypto7.randomUUID().slice(0, 10)}`,
       userId: req.user.id,
       deviceLabel: (deviceLabel || "Thi\u1EBFt b\u1ECB tr\xECnh duy\u1EC7t").slice(0, 80),
       userAgent: String(req.headers["user-agent"] || "").slice(0, 180),
@@ -4206,16 +5420,16 @@ async function bootstrapServer() {
     const rel = normalizeAndroidRelativePath(String(req.query.path || ""));
     try {
       const { resolved } = store.resolveConfinedStoragePath(vm.id, rel);
-      if (!fs7.existsSync(resolved) || !fs7.statSync(resolved).isDirectory()) {
+      if (!fs8.existsSync(resolved) || !fs8.statSync(resolved).isDirectory()) {
         res.status(404).json({ error: "Th\u01B0 m\u1EE5c kh\xF4ng t\u1ED3n t\u1EA1i." });
         return;
       }
-      const names = fs7.readdirSync(resolved, { withFileTypes: true });
+      const names = fs8.readdirSync(resolved, { withFileTypes: true });
       const entries = names.map((d) => {
-        const full = path6.join(resolved, d.name);
-        const stat = fs7.statSync(full);
+        const full = path7.join(resolved, d.name);
+        const stat = fs8.statSync(full);
         const isDir = d.isDirectory();
-        const ext = isDir ? "" : path6.extname(d.name).toLowerCase();
+        const ext = isDir ? "" : path7.extname(d.name).toLowerCase();
         return {
           name: d.name,
           path: toAndroidAbsolutePath(rel ? `${rel}/${d.name}` : d.name),
@@ -4249,7 +5463,7 @@ async function bootstrapServer() {
     );
     try {
       const { resolved } = store.resolveConfinedStoragePath(vm.id, rel);
-      fs7.mkdirSync(resolved, { recursive: true });
+      fs8.mkdirSync(resolved, { recursive: true });
       vmManager.appendLog(vm.id, "event", "info", `T\u1EA1o th\u01B0 m\u1EE5c: ${toAndroidAbsolutePath(rel)}`);
       vmManager.emitVm(vm);
       res.status(201).json({ ok: true, path: toAndroidAbsolutePath(rel) });
@@ -4264,7 +5478,7 @@ async function bootstrapServer() {
     (req, res) => {
       const { vm, error, code } = findOwnedVm(req, req.params.id);
       if (!vm) {
-        if (req.file && fs7.existsSync(req.file.path)) fs7.unlinkSync(req.file.path);
+        if (req.file && fs8.existsSync(req.file.path)) fs8.unlinkSync(req.file.path);
         res.status(code).json({ error });
         return;
       }
@@ -4279,9 +5493,9 @@ async function bootstrapServer() {
           vm.id,
           relDir ? `${relDir}/${safeName}` : safeName
         );
-        fs7.mkdirSync(path6.dirname(resolved), { recursive: true });
-        fs7.copyFileSync(req.file.path, resolved);
-        fs7.unlinkSync(req.file.path);
+        fs8.mkdirSync(path7.dirname(resolved), { recursive: true });
+        fs8.copyFileSync(req.file.path, resolved);
+        fs8.unlinkSync(req.file.path);
         const androidPath = toAndroidAbsolutePath(relDir ? `${relDir}/${safeName}` : safeName);
         vmManager.appendLog(vm.id, "event", "info", `\u0110\xE3 upload t\u1EC7p: ${androidPath} (${req.file.size} B).`);
         let apkInspection = null;
@@ -4320,7 +5534,7 @@ async function bootstrapServer() {
           apkJob
         });
       } catch (err) {
-        if (req.file && fs7.existsSync(req.file.path)) fs7.unlinkSync(req.file.path);
+        if (req.file && fs8.existsSync(req.file.path)) fs8.unlinkSync(req.file.path);
         sendSafeError(req, res, err, "upload_file", 500, "Upload th\u1EA5t b\u1EA1i.", vm.id);
       }
     }
@@ -4335,12 +5549,12 @@ async function bootstrapServer() {
     const rel = normalizeAndroidRelativePath(androidPath || "");
     try {
       const { resolved } = store.resolveConfinedStoragePath(vm.id, rel);
-      if (!fs7.existsSync(resolved) || fs7.statSync(resolved).isDirectory()) {
+      if (!fs8.existsSync(resolved) || fs8.statSync(resolved).isDirectory()) {
         res.status(404).json({ error: "Kh\xF4ng t\xECm th\u1EA5y t\u1EC7p APK." });
         return;
       }
-      const fileName = path6.basename(resolved);
-      const relDir = path6.posix.dirname(rel) === "." ? "" : path6.posix.dirname(rel);
+      const fileName = path7.basename(resolved);
+      const relDir = path7.posix.dirname(rel) === "." ? "" : path7.posix.dirname(rel);
       const job = buildApkInstallJob(vm.id, fileName, resolved, relDir);
       vmManager.appendLog(
         vm.id,
@@ -4369,11 +5583,11 @@ async function bootstrapServer() {
     const rel = normalizeAndroidRelativePath(String(req.query.path || ""));
     try {
       const { resolved } = store.resolveConfinedStoragePath(vm.id, rel);
-      if (!fs7.existsSync(resolved) || fs7.statSync(resolved).isDirectory()) {
+      if (!fs8.existsSync(resolved) || fs8.statSync(resolved).isDirectory()) {
         res.status(404).json({ error: "Kh\xF4ng t\xECm th\u1EA5y t\u1EC7p \u0111\u1EC3 t\u1EA3i v\u1EC1." });
         return;
       }
-      res.download(resolved, path6.basename(resolved));
+      res.download(resolved, path7.basename(resolved));
     } catch (err) {
       sendSafeError(req, res, err, "download_file", 400, "\u0110\u01B0\u1EDDng d\u1EABn t\u1EC7p kh\xF4ng h\u1EE3p l\u1EC7.", vm.id);
     }
@@ -4387,17 +5601,17 @@ async function bootstrapServer() {
     const { androidPath, newName } = req.body;
     const rel = normalizeAndroidRelativePath(androidPath || "");
     const safeNew = sanitizeFileName(newName || "");
-    const relDir = path6.posix.dirname(rel) === "." ? "" : path6.posix.dirname(rel);
+    const relDir = path7.posix.dirname(rel) === "." ? "" : path7.posix.dirname(rel);
     const nextRel = relDir ? `${relDir}/${safeNew}` : safeNew;
     try {
       const src = store.resolveConfinedStoragePath(vm.id, rel);
       const dst = store.resolveConfinedStoragePath(vm.id, nextRel);
-      if (!fs7.existsSync(src.resolved)) {
+      if (!fs8.existsSync(src.resolved)) {
         res.status(404).json({ error: "T\u1EC7p ho\u1EB7c th\u01B0 m\u1EE5c kh\xF4ng t\u1ED3n t\u1EA1i." });
         return;
       }
-      fs7.renameSync(src.resolved, dst.resolved);
-      vmManager.appendLog(vm.id, "event", "info", `\u0110\u1ED5i t\xEAn: ${path6.basename(src.resolved)} -> ${safeNew}`);
+      fs8.renameSync(src.resolved, dst.resolved);
+      vmManager.appendLog(vm.id, "event", "info", `\u0110\u1ED5i t\xEAn: ${path7.basename(src.resolved)} -> ${safeNew}`);
       res.json({ ok: true, newPath: toAndroidAbsolutePath(nextRel) });
     } catch (err) {
       sendSafeError(req, res, err, "rename_file", 400, "Kh\xF4ng th\u1EC3 \u0111\u1ED5i t\xEAn.", vm.id);
@@ -4416,11 +5630,11 @@ async function bootstrapServer() {
     }
     try {
       const { resolved } = store.resolveConfinedStoragePath(vm.id, rel);
-      if (!fs7.existsSync(resolved)) {
+      if (!fs8.existsSync(resolved)) {
         res.status(404).json({ error: "Kh\xF4ng t\xECm th\u1EA5y t\u1EC7p ho\u1EB7c th\u01B0 m\u1EE5c." });
         return;
       }
-      fs7.rmSync(resolved, { recursive: true, force: true });
+      fs8.rmSync(resolved, { recursive: true, force: true });
       vmManager.appendLog(vm.id, "event", "info", `\u0110\xE3 x\xF3a: ${toAndroidAbsolutePath(rel)}`);
       vmManager.emitVm(vm);
       res.json({ ok: true });
@@ -4446,7 +5660,7 @@ async function bootstrapServer() {
     store.db.ticketCounter += 1;
     const now = (/* @__PURE__ */ new Date()).toISOString();
     const ticket = {
-      id: `tkt_${crypto6.randomUUID().slice(0, 10)}`,
+      id: `tkt_${crypto7.randomUUID().slice(0, 10)}`,
       code: `MS-${store.db.ticketCounter}`,
       userId: req.user.id,
       username: req.user.username,
@@ -4489,7 +5703,7 @@ async function bootstrapServer() {
     }
     const now = (/* @__PURE__ */ new Date()).toISOString();
     ticket.replies.push({
-      id: `rep_${crypto6.randomUUID().slice(0, 8)}`,
+      id: `rep_${crypto7.randomUUID().slice(0, 8)}`,
       authorId: req.user.id,
       authorName: req.user.displayName,
       authorRole: req.user.role,
@@ -4619,9 +5833,259 @@ async function bootstrapServer() {
     }
     res.json({ ok: true, sentCount: recipients.length });
   });
-  app.post("/api/admin/backup", requireAdmin, (_req, res) => {
+  app.post("/api/admin/backup", requireAdmin, (req, res) => {
     const file = store.createBackup();
-    res.json({ ok: true, backupFile: path6.basename(file) });
+    store.recordAuditLog({
+      actorId: req.user.id,
+      actorUsername: req.user.username,
+      action: "system.backup",
+      targetType: "system",
+      targetId: path7.basename(file),
+      detail: `T\u1EA1o b\u1EA3n sao l\u01B0u c\u01A1 s\u1EDF d\u1EEF li\u1EC7u: ${path7.basename(file)}.`
+    });
+    res.json({ ok: true, backupFile: path7.basename(file) });
+  });
+  app.post("/api/appeals", (req, res) => {
+    try {
+      const { identifier, password, contactEmail, reason, evidence } = req.body;
+      if (!reason || reason.trim().length < 10) {
+        res.status(400).json({ error: "Vui l\xF2ng m\xF4 t\u1EA3 l\xFD do kh\xE1ng c\xE1o t\u1ED1i thi\u1EC3u 10 k\xFD t\u1EF1." });
+        return;
+      }
+      let targetUser = null;
+      const token = extractTokenFromRequest(req);
+      const resolved = resolveSessionFromToken(token);
+      if (resolved) {
+        targetUser = resolved.user;
+      } else {
+        const cleanId = (identifier || "").trim().toLowerCase();
+        if (!cleanId || !password) {
+          res.status(400).json({ error: "Vui l\xF2ng nh\u1EADp t\xEAn @ / Gmail v\xE0 m\u1EADt kh\u1EA9u t\xE0i kho\u1EA3n \u0111\u1EC3 x\xE1c minh kh\xE1ng c\xE1o." });
+          return;
+        }
+        const candidate = store.db.users.find(
+          (u) => u.emailNormalized === cleanId || u.usernameNormalized === cleanId
+        );
+        if (!candidate || !verifyPassword(password, candidate.passwordHash)) {
+          res.status(401).json({ error: "Th\xF4ng tin x\xE1c minh t\xE0i kho\u1EA3n kh\xF4ng ch\xEDnh x\xE1c." });
+          return;
+        }
+        targetUser = candidate;
+      }
+      const appeal = {
+        id: `apl_${crypto7.randomUUID().slice(0, 10)}`,
+        userId: targetUser.id,
+        username: targetUser.username,
+        contactEmail: (contactEmail || targetUser.email || "").trim().slice(0, 120),
+        reason: reason.trim().slice(0, 2e3),
+        evidence: (evidence || "").trim().slice(0, 2e3),
+        status: "pending",
+        createdAt: (/* @__PURE__ */ new Date()).toISOString(),
+        reviewedAt: null,
+        reviewedBy: null,
+        resolutionNote: null
+      };
+      store.db.appeals.unshift(appeal);
+      if (store.db.appeals.length > 300) {
+        store.db.appeals = store.db.appeals.slice(0, 300);
+      }
+      for (const admin of store.db.users.filter((u) => u.role === "admin")) {
+        notifyUser(
+          admin.id,
+          "admin",
+          `Y\xEAu c\u1EA7u kh\xE1ng c\xE1o m\u1EDBi (${appeal.id})`,
+          `@${targetUser.username} g\u1EEDi kh\xE1ng c\xE1o t\u1EA1m kh\xF3a t\xE0i kho\u1EA3n.`,
+          "admin"
+        );
+      }
+      store.saveNow();
+      res.status(201).json({ ok: true, appeal });
+    } catch (err) {
+      sendSafeError(req, res, err, "appeal_submit", 500, "Kh\xF4ng th\u1EC3 g\u1EEDi kh\xE1ng c\xE1o. Vui l\xF2ng th\u1EED l\u1EA1i.");
+    }
+  });
+  const SUSPENSION_HOURS = {
+    "24h": 24,
+    "48h": 48,
+    "72h": 72,
+    "7d": 24 * 7,
+    "15d": 24 * 15,
+    "30d": 24 * 30
+  };
+  app.post("/api/admin/users/:id/suspend", requireAdmin, (req, res) => {
+    const target = store.db.users.find((u) => u.id === req.params.id);
+    if (!target) {
+      res.status(404).json({ error: "Kh\xF4ng t\xECm th\u1EA5y ng\u01B0\u1EDDi d\xF9ng." });
+      return;
+    }
+    if (target.id === req.user.id || target.role === "admin") {
+      res.status(400).json({ error: "Kh\xF4ng th\u1EC3 t\u1EA1m kh\xF3a t\xE0i kho\u1EA3n qu\u1EA3n tr\u1ECB." });
+      return;
+    }
+    const { duration, reason } = req.body;
+    const safeDuration = duration && SUSPENSION_HOURS[duration] ? duration : "24h";
+    const untilIso = new Date(Date.now() + SUSPENSION_HOURS[safeDuration] * 3600 * 1e3).toISOString();
+    const cleanReason = (reason || "Vi ph\u1EA1m \u0110i\u1EC1u kho\u1EA3n s\u1EED d\u1EE5ng Moon Studio.").trim().slice(0, 500);
+    target.suspended = true;
+    target.suspendedUntil = untilIso;
+    target.suspensionReason = cleanReason;
+    store.db.sessions = store.db.sessions.filter((s) => s.userId !== target.id);
+    store.recordAuditLog({
+      actorId: req.user.id,
+      actorUsername: req.user.username,
+      action: "user.suspend",
+      targetType: "user",
+      targetId: target.id,
+      detail: `T\u1EA1m kh\xF3a @${target.username} trong ${safeDuration} (\u0111\u1EBFn ${untilIso}). L\xFD do: ${cleanReason}`
+    });
+    store.saveNow();
+    res.json({ user: store.toPublicUser(target) });
+  });
+  app.post("/api/admin/users/:id/unsuspend", requireAdmin, (req, res) => {
+    const target = store.db.users.find((u) => u.id === req.params.id);
+    if (!target) {
+      res.status(404).json({ error: "Kh\xF4ng t\xECm th\u1EA5y ng\u01B0\u1EDDi d\xF9ng." });
+      return;
+    }
+    target.suspended = false;
+    target.suspendedUntil = null;
+    target.suspensionReason = null;
+    notifyUser(
+      target.id,
+      "account",
+      "T\xE0i kho\u1EA3n \u0111\xE3 \u0111\u01B0\u1EE3c m\u1EDF kh\xF3a",
+      "Qu\u1EA3n tr\u1ECB vi\xEAn \u0111\xE3 g\u1EE1 tr\u1EA1ng th\xE1i t\u1EA1m kh\xF3a. B\u1EA1n c\xF3 th\u1EC3 ti\u1EBFp t\u1EE5c s\u1EED d\u1EE5ng Moon Studio CloudPhone.",
+      "dashboard"
+    );
+    store.recordAuditLog({
+      actorId: req.user.id,
+      actorUsername: req.user.username,
+      action: "user.unsuspend",
+      targetType: "user",
+      targetId: target.id,
+      detail: `M\u1EDF kh\xF3a t\xE0i kho\u1EA3n @${target.username}.`
+    });
+    store.saveNow();
+    res.json({ user: store.toPublicUser(target) });
+  });
+  app.get("/api/admin/abuse", requireAdmin, (_req, res) => {
+    res.json({
+      incidents: store.db.abuseIncidents,
+      appeals: store.db.appeals,
+      auditLogs: store.db.adminAuditLogs.slice(0, 200)
+    });
+  });
+  app.post("/api/admin/abuse/incidents", requireAdmin, (req, res) => {
+    const { userId, vmId, category, severity, summary, evidence, logs } = req.body;
+    const user = store.db.users.find((u) => u.id === userId || u.usernameNormalized === String(userId || "").toLowerCase());
+    if (!user) {
+      res.status(400).json({ error: "Kh\xF4ng t\xECm th\u1EA5y t\xE0i kho\u1EA3n ng\u01B0\u1EDDi d\xF9ng t\u01B0\u01A1ng \u1EE9ng." });
+      return;
+    }
+    if (!summary?.trim()) {
+      res.status(400).json({ error: "Vui l\xF2ng nh\u1EADp t\xF3m t\u1EAFt s\u1EF1 c\u1ED1 l\u1EA1m d\u1EE5ng." });
+      return;
+    }
+    const vm = vmId ? store.db.vms.find((v) => v.id === vmId || v.displayId === vmId) : null;
+    const now = (/* @__PURE__ */ new Date()).toISOString();
+    const incident = {
+      id: `INC-${Math.floor(1e5 + Math.random() * 899999)}`,
+      userId: user.id,
+      username: user.username,
+      vmId: vm?.id || null,
+      vmDisplayId: vm?.displayId || (vmId ? String(vmId).slice(0, 20) : null),
+      category: String(category || "abuse_other").slice(0, 60),
+      severity: severity && ["low", "medium", "high", "critical"].includes(severity) ? severity : "medium",
+      status: "open",
+      summary: summary.trim().slice(0, 500),
+      evidence: String(evidence || "").trim().slice(0, 2e3),
+      logs: String(logs || "").trim().slice(0, 4e3),
+      createdAt: now,
+      updatedAt: now,
+      createdBy: req.user.username
+    };
+    store.db.abuseIncidents.unshift(incident);
+    store.recordAuditLog({
+      actorId: req.user.id,
+      actorUsername: req.user.username,
+      action: "abuse.incident_create",
+      targetType: "incident",
+      targetId: incident.id,
+      detail: `T\u1EA1o s\u1EF1 c\u1ED1 ${incident.id} cho @${user.username} (${incident.severity}): ${incident.summary}`
+    });
+    store.saveNow();
+    res.status(201).json({ incident });
+  });
+  app.patch("/api/admin/abuse/incidents/:id", requireAdmin, (req, res) => {
+    const incident = store.db.abuseIncidents.find((i) => i.id === req.params.id);
+    if (!incident) {
+      res.status(404).json({ error: "Kh\xF4ng t\xECm th\u1EA5y s\u1EF1 c\u1ED1 l\u1EA1m d\u1EE5ng." });
+      return;
+    }
+    const { status, evidence, logs } = req.body;
+    if (status && ["open", "investigating", "resolved", "dismissed"].includes(status)) {
+      incident.status = status;
+    }
+    if (typeof evidence === "string") incident.evidence = evidence.slice(0, 2e3);
+    if (typeof logs === "string") incident.logs = logs.slice(0, 4e3);
+    incident.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
+    store.recordAuditLog({
+      actorId: req.user.id,
+      actorUsername: req.user.username,
+      action: "abuse.incident_update",
+      targetType: "incident",
+      targetId: incident.id,
+      detail: `C\u1EADp nh\u1EADt tr\u1EA1ng th\xE1i s\u1EF1 c\u1ED1 ${incident.id} \u2192 ${incident.status}.`
+    });
+    store.saveNow();
+    res.json({ incident });
+  });
+  app.get("/api/admin/appeals", requireAdmin, (_req, res) => {
+    res.json({ appeals: store.db.appeals });
+  });
+  app.post("/api/admin/appeals/:id/review", requireAdmin, (req, res) => {
+    const appeal = store.db.appeals.find((a) => a.id === req.params.id);
+    if (!appeal) {
+      res.status(404).json({ error: "Kh\xF4ng t\xECm th\u1EA5y y\xEAu c\u1EA7u kh\xE1ng c\xE1o." });
+      return;
+    }
+    const { decision, note } = req.body;
+    if (decision !== "approve" && decision !== "reject") {
+      res.status(400).json({ error: "Quy\u1EBFt \u0111\u1ECBnh kh\xF4ng h\u1EE3p l\u1EC7." });
+      return;
+    }
+    appeal.status = decision === "approve" ? "approved" : "rejected";
+    appeal.reviewedAt = (/* @__PURE__ */ new Date()).toISOString();
+    appeal.reviewedBy = req.user.username;
+    appeal.resolutionNote = String(note || "").trim().slice(0, 1e3) || null;
+    if (decision === "approve") {
+      const targetUser = store.db.users.find((u) => u.id === appeal.userId);
+      if (targetUser) {
+        targetUser.suspended = false;
+        targetUser.suspendedUntil = null;
+        targetUser.suspensionReason = null;
+        notifyUser(
+          targetUser.id,
+          "account",
+          "Kh\xE1ng c\xE1o \u0111\u01B0\u1EE3c ch\u1EA5p nh\u1EADn",
+          appeal.resolutionNote || "T\xE0i kho\u1EA3n c\u1EE7a b\u1EA1n \u0111\xE3 \u0111\u01B0\u1EE3c kh\xF4i ph\u1EE5c quy\u1EC1n truy c\u1EADp.",
+          "dashboard"
+        );
+      }
+    }
+    store.recordAuditLog({
+      actorId: req.user.id,
+      actorUsername: req.user.username,
+      action: `appeal.${decision}`,
+      targetType: "appeal",
+      targetId: appeal.id,
+      detail: `${decision === "approve" ? "Ch\u1EA5p nh\u1EADn" : "T\u1EEB ch\u1ED1i"} kh\xE1ng c\xE1o ${appeal.id} c\u1EE7a @${appeal.username}.`
+    });
+    store.saveNow();
+    res.json({ appeal });
+  });
+  app.get("/api/admin/audit-logs", requireAdmin, (_req, res) => {
+    res.json({ auditLogs: store.db.adminAuditLogs.slice(0, 250) });
   });
   app.get("/api/vms/:id/network", requireAuth, (req, res) => {
     const { vm, error, code } = findOwnedVm(req, req.params.id);
@@ -4813,6 +6277,34 @@ async function bootstrapServer() {
       providerStatus: proxyManager.getProviderStatus()
     });
   });
+  app.get("/api/admin/proxy-provider", requireAdmin, (_req, res) => {
+    res.json({
+      config: proxyManager.getPublicProviderConfig(),
+      providerStatus: proxyManager.getProviderStatus()
+    });
+  });
+  app.put("/api/admin/proxy-provider", requireAdmin, (req, res) => {
+    const body = req.body;
+    const config = proxyManager.updateProviderConfig(body, {
+      id: req.user.id,
+      username: req.user.username
+    });
+    res.json({ config, providerStatus: proxyManager.getProviderStatus() });
+  });
+  app.post("/api/admin/proxy-provider/test", requireAdmin, async (req, res) => {
+    try {
+      const result = await proxyManager.testProviderConnection({
+        id: req.user.id,
+        username: req.user.username
+      });
+      res.json({ ...result, providerStatus: proxyManager.getProviderStatus() });
+    } catch (err) {
+      sendSafeError(req, res, err, "admin_proxy_provider_test", 500, "Kh\xF4ng th\u1EC3 ki\u1EC3m tra k\u1EBFt n\u1ED1i Proxy Provider.");
+    }
+  });
+  app.get("/api/admin/network/overview", requireAdmin, (_req, res) => {
+    res.json(proxyManager.getAdminNetworkOverview());
+  });
   app.get("/api/admin/proxy-pool", requireAdmin, (_req, res) => {
     res.json({
       pool: proxyManager.listPublicPool(),
@@ -4839,6 +6331,14 @@ async function bootstrapServer() {
         },
         req.user.username
       );
+      store.recordAuditLog({
+        actorId: req.user.id,
+        actorUsername: req.user.username,
+        action: "proxy_pool.add",
+        targetType: "proxy_pool",
+        targetId: created.id,
+        detail: `Th\xEAm proxy v\xE0o pool: ${created.ip}:${created.port} (${created.protocol}).`
+      });
       res.status(201).json({ proxy: created, pool: proxyManager.listPublicPool() });
     } catch (err) {
       sendSafeError(req, res, err, "admin_proxy_add", 400, err instanceof Error ? err.message : "Kh\xF4ng th\u1EC3 th\xEAm proxy.");
@@ -4850,6 +6350,14 @@ async function bootstrapServer() {
       res.status(404).json({ error: "Kh\xF4ng t\xECm th\u1EA5y proxy trong pool." });
       return;
     }
+    store.recordAuditLog({
+      actorId: req.user.id,
+      actorUsername: req.user.username,
+      action: "proxy_pool.delete",
+      targetType: "proxy_pool",
+      targetId: req.params.id,
+      detail: `X\xF3a proxy kh\u1ECFi pool: ${req.params.id}.`
+    });
     res.json({ ok: true, pool: proxyManager.listPublicPool() });
   });
   app.use("/api", (err, req, res, _next) => {
@@ -4866,10 +6374,10 @@ async function bootstrapServer() {
     });
     app.use(vite.middlewares);
   } else {
-    const distDir = path6.resolve("dist");
+    const distDir = path7.resolve("dist");
     app.use(express.static(distDir));
     app.get("*", (_req, res) => {
-      res.sendFile(path6.join(distDir, "index.html"));
+      res.sendFile(path7.join(distDir, "index.html"));
     });
   }
   const httpServer = http.createServer(app);
@@ -4881,6 +6389,9 @@ async function bootstrapServer() {
     console.log(
       `[Host Probe] mode=${caps.recommendedRuntimeMode}, kvm=${caps.kvmAvailable}, qemu_x86=${caps.qemuX86Available}, adb=${caps.adbAvailable}, images=${caps.androidImagesFound.length}`
     );
+    void qemuInstaller.ensureRuntimeStarted("boot").catch((err) => {
+      console.error("[QEMU Setup] Boot inspection warning:", err);
+    });
   });
   const shutdown = () => {
     clearInterval(sweepTimer);

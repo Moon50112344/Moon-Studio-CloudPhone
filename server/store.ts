@@ -120,6 +120,7 @@ export const DATA_DIR = path.resolve(process.env.DATA_DIR || './data');
 export const DB_PATH = path.join(DATA_DIR, 'db.json');
 export const VMS_DIR = path.join(DATA_DIR, 'vms');
 export const IMAGES_DIR = path.resolve(process.env.ANDROID_IMAGES_DIR || path.join(DATA_DIR, 'images'));
+export const RUNTIME_DIR = path.resolve(process.env.QEMU_RUNTIME_DIR || path.join(DATA_DIR, 'runtime'));
 export const BACKUPS_DIR = path.join(DATA_DIR, 'backups');
 
 const DEFAULT_PREFS: NotificationPrefs = {
@@ -192,7 +193,7 @@ export function defaultVmNetworkConfig(): VmNetworkConfig {
 }
 
 function ensureBaseDirs(): void {
-  for (const dir of [DATA_DIR, VMS_DIR, IMAGES_DIR, BACKUPS_DIR]) {
+  for (const dir of [DATA_DIR, VMS_DIR, IMAGES_DIR, RUNTIME_DIR, BACKUPS_DIR]) {
     if (!fs.existsSync(dir)) {
       fs.mkdirSync(dir, { recursive: true });
     }

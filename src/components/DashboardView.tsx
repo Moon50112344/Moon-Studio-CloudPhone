@@ -11,8 +11,15 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import type { PublicUser, SystemCapabilities, VmInstance, VmStatus } from '../shared/types';
+import type {
+  PublicUser,
+  QemuSetupState,
+  SystemCapabilities,
+  VmInstance,
+  VmStatus,
+} from '../shared/types';
 import { formatBytes, formatUptime } from '../shared/validation';
+import { RuntimeSetupCard } from './RuntimeSetupCard';
 
 interface DashboardViewProps {
   user: PublicUser;
@@ -71,6 +78,10 @@ export function DashboardView({
   const [createError, setCreateError] = useState<string | null>(null);
   const [busyVmId, setBusyVmId] = useState<string | null>(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [runtimeState, setRuntimeState] = useState<QemuSetupState | null>(null);
+  const runtimeReady =
+    runtimeState?.phase === 'Ready' ||
+    (capabilities !== null && capabilities.recommendedRuntimeMode !== 'unavailable');
 
   const remaining = Math.max(0, quota - vms.length);
   const canCreate = remaining > 0;
@@ -157,21 +168,7 @@ export function DashboardView({
         </div>
       )}
 
-      {capabilities?.recommendedRuntimeMode === 'unavailable' && (
-        <div className="rounded-[20px] bg-white px-5 py-4 text-sm text-[#374151] shadow-[0_1px_3px_rgba(17,24,39,0.05)] dark:bg-[#121826] dark:text-slate-300 dark:ring-1 dark:ring-white/[0.08]">
-          <p className="font-medium text-[#111827] dark:text-white">
-            Chế độ triển khai linh hoạt (Không bắt buộc Docker / Không cần KVM)
-          </p>
-          <p className="mt-1 text-xs leading-relaxed text-[#6B7280] dark:text-slate-400">
-            Môi trường hiện tại chưa cài đặt QEMU hoặc image Android 15 AOSP. Website, quản lý file,
-            kiểm tra APK, cảm biến, đa chạm và ticket vẫn hoạt động bình thường. Khi triển khai lên
-            VPS hoặc máy chủ riêng bằng{' '}
-            <span className="font-mono text-[#111827] dark:text-slate-200">scripts/start.sh</span> và{' '}
-            <span className="font-mono text-[#111827] dark:text-slate-200">scripts/setup-android-qemu.sh</span>,
-            hệ thống sẽ ưu tiên chạy Android 15 bằng QEMU TCG (không cần KVM).
-          </p>
-        </div>
-      )}
+      <RuntimeSetupCard user={user} onStatusChange={setRuntimeState} />
 
       {/* Quota Summary Strip */}
       <div className="grid grid-cols-2 gap-6 border-y border-black/[0.06] py-5 md:grid-cols-4 dark:border-white/[0.08]">
@@ -294,61 +291,69 @@ export function DashboardView({
                   </div>
                 )}
 
-                <div className="mt-6 flex flex-wrap items-center gap-2 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => onOpenVm(vm)}
-                    className="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#111827] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#1F2937] dark:bg-[#0A66FF] dark:hover:bg-[#0052D6]"
-                  >
-                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Mở máy</span>
-                  </button>
+                <div className="mt-6 flex flex-col gap-2 pt-2">
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => onOpenVm(vm)}
+                      className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#111827] px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-[#1F2937] dark:bg-white/15 dark:hover:bg-white/25"
+                    >
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Mở máy</span>
+                    </button>
 
-                  {vm.status !== 'running' ? (
+                    {vm.status !== 'running' ? (
+                      <button
+                        type="button"
+                        disabled={isBusy || runtimeState?.running}
+                        aria-label={`Start CloudPhone ${vm.name}`}
+                        onClick={() => runAction(vm.id, () => onStartVm(vm.id))}
+                        className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#0A66FF] px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-[#0052D6] disabled:opacity-50"
+                        title={runtimeReady ? 'Start CloudPhone' : 'Runtime chưa sẵn sàng'}
+                      >
+                        {isBusy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Play className="h-3.5 w-3.5" />}
+                        <span>Start CloudPhone</span>
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        disabled={isBusy}
+                        aria-label={`Tắt ${vm.name}`}
+                        onClick={() => runAction(vm.id, () => onStopVm(vm.id))}
+                        className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#FEF2F2] px-3 py-2 text-xs font-medium text-[#B91C1C] transition-colors hover:bg-[#FEE2E2] disabled:opacity-50 dark:bg-red-950/50 dark:text-red-300 dark:hover:bg-red-950/80"
+                        title="Tắt máy"
+                      >
+                        {isBusy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Square className="h-3.5 w-3.5" />}
+                        <span>Tắt máy</span>
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="flex items-center justify-end gap-2">
                     <button
                       type="button"
                       disabled={isBusy}
-                      aria-label={`Khởi động ${vm.name}`}
-                      onClick={() => runAction(vm.id, () => onStartVm(vm.id))}
-                      className="inline-flex items-center justify-center rounded-full bg-[#EFF6FF] p-2 text-[#0A66FF] transition-colors hover:bg-[#DBEAFE] disabled:opacity-50 dark:bg-[#0A66FF]/15 dark:text-[#60A5FA] dark:hover:bg-[#0A66FF]/25"
-                      title="Khởi động"
+                      aria-label={`Khởi động lại ${vm.name}`}
+                      onClick={() => runAction(vm.id, () => onRestartVm(vm.id))}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#F3F4F6] px-3 py-1.5 text-[11px] font-medium text-[#374151] transition-colors hover:bg-[#E5E7EB] disabled:opacity-50 dark:bg-white/10 dark:text-slate-200 dark:hover:bg-white/15"
+                      title="Khởi động lại"
                     >
-                      {isBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}
+                      <RotateCw className="h-3.5 w-3.5" />
+                      <span>Khởi động lại</span>
                     </button>
-                  ) : (
+
                     <button
                       type="button"
                       disabled={isBusy}
-                      aria-label={`Tắt ${vm.name}`}
-                      onClick={() => runAction(vm.id, () => onStopVm(vm.id))}
-                      className="inline-flex items-center justify-center rounded-full bg-[#FEF2F2] p-2 text-[#B91C1C] transition-colors hover:bg-[#FEE2E2] disabled:opacity-50 dark:bg-red-950/50 dark:text-red-300 dark:hover:bg-red-950/80"
-                      title="Tắt máy"
+                      aria-label={`Xóa ${vm.name}`}
+                      onClick={() => setConfirmDeleteId(vm.id)}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#F3F4F6] px-3 py-1.5 text-[11px] font-medium text-[#6B7280] transition-colors hover:bg-[#FEE2E2] hover:text-[#B91C1C] disabled:opacity-50 dark:bg-white/10 dark:text-slate-300 dark:hover:bg-red-950/60 dark:hover:text-red-300"
+                      title="Xóa máy"
                     >
-                      {isBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Square className="h-4 w-4" />}
+                      <Trash2 className="h-3.5 w-3.5" />
+                      <span>Xóa</span>
                     </button>
-                  )}
-
-                  <button
-                    type="button"
-                    disabled={isBusy}
-                    aria-label={`Khởi động lại ${vm.name}`}
-                    onClick={() => runAction(vm.id, () => onRestartVm(vm.id))}
-                    className="inline-flex items-center justify-center rounded-full bg-[#F3F4F6] p-2 text-[#374151] transition-colors hover:bg-[#E5E7EB] disabled:opacity-50 dark:bg-white/10 dark:text-slate-200 dark:hover:bg-white/15"
-                    title="Khởi động lại"
-                  >
-                    <RotateCw className="h-4 w-4" />
-                  </button>
-
-                  <button
-                    type="button"
-                    disabled={isBusy}
-                    aria-label={`Xóa ${vm.name}`}
-                    onClick={() => setConfirmDeleteId(vm.id)}
-                    className="inline-flex items-center justify-center rounded-full bg-[#F3F4F6] p-2 text-[#6B7280] transition-colors hover:bg-[#FEE2E2] hover:text-[#B91C1C] disabled:opacity-50 dark:bg-white/10 dark:text-slate-300 dark:hover:bg-red-950/60 dark:hover:text-red-300"
-                    title="Xóa máy"
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </button>
+                  </div>
                 </div>
               </article>
             );

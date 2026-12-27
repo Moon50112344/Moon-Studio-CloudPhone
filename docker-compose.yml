@@ -11,12 +11,15 @@ services:
       - NODE_ENV=production
       - DATA_DIR=/app/data
       - ANDROID_IMAGES_DIR=/app/data/images
+      - QEMU_RUNTIME_DIR=/app/data/runtime
+      - ENABLE_KVM=auto
     volumes:
       - ./data:/app/data
-    # Pass /dev/kvm when running on a physical Linux host with virtualization enabled.
-    # Comment this block out if your server does not support KVM (TCG fallback will be used).
-    devices:
-      - /dev/kvm:/dev/kvm
+    # NO KVM required: TCG software emulation works by default on any VPS/container/server.
+    # If your Linux host supports /dev/kvm and you want optional hardware acceleration,
+    # uncomment the two lines below:
+    # devices:
+    #   - /dev/kvm:/dev/kvm
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://localhost:3000/api/health"]
       interval: 30s

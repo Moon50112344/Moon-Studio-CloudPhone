@@ -13,7 +13,7 @@ import type {
 import { generateVmDisplayId } from '../src/shared/validation.js';
 import { buildVmFailureMessage, dispatchDevicePush } from './adapters/notificationAdapter.js';
 import { buildQemuLaunchPlan } from './adapters/runtimeAdapter.js';
-import { probeHostCapabilities } from './hostProbe.js';
+import { probeHostCapabilities, resolveRuntimeBinary } from './hostProbe.js';
 import { defaultVmNetworkConfig, defaultVmSensors, store } from './store.js';
 
 type LogListener = (entry: LogEntry) => void;
@@ -336,28 +336,65 @@ export class VmManager {
     }
 
     try {
-      const child = spawn(plan.binary!, plan.args, {
+      const resolvedBin = resolveRuntimeBinary(plan.binary!);
+      const child = spawn(resolvedBin, plan.args, {
         shell: false,
         stdio: ['ignore', 'pipe', 'pipe'],
       });
       this.processes.set(vm.id, child);
-      vm.pid = child.pid || null;
-      vm.status = 'running';
-      vm.startedAt = new Date().toISOString();
-      vm.uptimeSeconds = 0;
-      vm.runtimeNotice = null;
-      vm.lastErrorCode = null;
-
+      let spawnFailed: Error | null = null;
+      let earlyStderr = '';
+      child.once('error', (err) => {
+        spawnFailed = err;
+      });
       child.stdout?.on('data', (chunk: Buffer) => {
         for (const line of chunk.toString('utf8').split(/\r?\n/)) {
           if (line.trim()) this.appendLog(vm.id, 'qemu', 'info', line.trim());
         }
       });
       child.stderr?.on('data', (chunk: Buffer) => {
-        for (const line of chunk.toString('utf8').split(/\r?\n/)) {
+        const text = chunk.toString('utf8');
+        if (earlyStderr.length < 1024) earlyStderr += text;
+        for (const line of text.split(/\r?\n/)) {
           if (line.trim()) this.appendLog(vm.id, 'qemu', 'warn', line.trim());
         }
       });
+
+      // Verify QEMU actually stays alive before transitioning VM to 'running' (never fake Running)
+      await new Promise((resolve) => setTimeout(resolve, 700));
+      if (spawnFailed || child.exitCode !== null || child.killed) {
+        this.processes.delete(vm.id);
+        const detail =
+          (spawnFailed as Error | null)?.message ||
+          earlyStderr.trim() ||
+          `QEMU thoát sớm với mã ${child.exitCode ?? 'unknown'}.`;
+        vm.status = 'error';
+        vm.pid = null;
+        vm.startedAt = null;
+        vm.lastErrorCode = 'MS-VM-002';
+        vm.lastError = 'Không thể khởi động tiến trình QEMU. Vui lòng kiểm tra cấu hình máy chủ hoặc liên hệ hỗ trợ.';
+        vm.runtimeNotice = vm.lastError;
+        store.recordError(new Error(detail), {
+          task: 'vm_start_spawn_verify',
+          vmId: vm.id,
+          vmDisplayId: vm.displayId,
+          userId: vm.ownerId,
+          errorCode: 'MS-VM-002',
+        });
+        this.appendLog(vm.id, 'qemu', 'error', `[${vm.displayId}] [MS-VM-002] ${detail}`);
+        this.emitVm(vm);
+        return vm;
+      }
+
+      vm.pid = child.pid || null;
+      vm.status = 'running';
+      vm.startedAt = new Date().toISOString();
+      vm.uptimeSeconds = 0;
+      vm.runtimeNotice =
+        plan.mode === 'qemu-tcg'
+          ? 'Đang chạy bằng QEMU TCG (NO KVM) — hiệu năng có thể thấp hơn tăng tốc phần cứng.'
+          : null;
+      vm.lastErrorCode = null;
       child.on('exit', (code, signal) => {
         this.processes.delete(vm.id);
         this.appendLog(

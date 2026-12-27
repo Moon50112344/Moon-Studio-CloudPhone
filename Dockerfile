@@ -1,26 +1,61 @@
-FROM node:22-bookworm-slim
+# Stage 1: Install dependencies with Bun (matching repository bun.lock) and build
+FROM node:22-bookworm-slim AS builder
 
-ENV NODE_ENV=production
+# Copy official Bun binary compatible with Debian glibc
+COPY --from=oven/bun:1-debian /usr/local/bin/bun /usr/local/bin/bun
+
 WORKDIR /app
 
-# Install runtime dependencies for QEMU/Android virtualization & logo fetch
+# Copy package manifest and Bun lockfile first for layer caching
+COPY package.json bun.lock ./
+
+# Install ALL dependencies (including build devDependencies like vite/esbuild/tailwindcss)
+# strictly using the repository's real bun.lock
+RUN bun install --frozen-lockfile
+
+# Copy application source after dependency installation
+COPY . .
+
+# Build frontend (dist/) and backend (dist-server/server.mjs)
+RUN bun run build
+
+# Stage 2: Production runtime with QEMU (TCG NO-KVM + optional KVM) & ADB
+FROM node:22-bookworm-slim AS runtime
+
+ENV NODE_ENV=production \
+    PORT=3000 \
+    DATA_DIR=/app/data \
+    ANDROID_IMAGES_DIR=/app/data/images \
+    QEMU_RUNTIME_DIR=/app/data/runtime \
+    ENABLE_KVM=auto
+
+WORKDIR /app
+
+# Install runtime dependencies for QEMU/Android virtualization (NO-KVM TCG compatible)
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
     curl \
     unzip \
+    xz-utils \
     qemu-system-x86 \
     qemu-system-arm \
     qemu-utils \
     adb \
     && rm -rf /var/lib/apt/lists/*
 
-COPY package*.json ./
-RUN npm ci
+# Copy built artifacts and exact lockfile-installed dependencies from builder
+COPY --from=builder /app/package.json ./package.json
+COPY --from=builder /app/bun.lock ./bun.lock
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/dist ./dist
+COPY --from=builder /app/dist-server ./dist-server
+COPY --from=builder /app/public ./public
+COPY --from=builder /app/scripts ./scripts
 
-COPY . .
-RUN npm run build
+# Ensure persistent directories exist without touching mounted host data
+RUN mkdir -p /app/data/vms /app/data/images /app/data/backups /app/data/runtime
 
-# Persistent volumes for database, VM qcow2 disks, user files, logs, and Android images
+# Persistent volume so DB, VM disks, Android images, and runtime survive rebuilds
 VOLUME ["/app/data"]
 EXPOSE 3000
 

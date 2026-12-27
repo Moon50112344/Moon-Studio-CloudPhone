@@ -1,0 +1,5 @@
+{
+  "autoAttempted": true,
+  "lastPhase": "Installation Failed",
+  "lastError": "Môi trường hosting hiện tại không có quyền root/sudo để tự cài gói hệ thống và chưa cấu hình QEMU_BINARY_URL (hoặc VM_WORKER_URL). Để chạy máy ảo Android 15 thật, hãy triển khai bằng Dockerfile (đã tích hợp sẵn QEMU TCG), cài QEMU trên VPS theo lệnh gợi ý, hoặc cấu hình VM_WORKER_URL trỏ tới máy chủ worker."
+}
